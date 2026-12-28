@@ -31,5 +31,5 @@ export const NOTES: Note[] = [
 
 /** Where a subject this site leaves out is covered, shown on the topic it belongs to and on the Sources page. */
 export const ELSEWHERE: Record<string, { text: string; links: NoteLink[] }> = {
-  'pe-diagnosis': { text: 'Treatment of pulmonary embolism is not covered here.', links: [{ label: 'See the pulmonary embolism topic on Cardio Master', url: 'https://cardio-master.vercel.app/learn/pe' }] },
+  'chest-pain': { text: 'Pulmonary embolism, from who to scan to treatment, is not covered here.', links: [{ label: 'See the pulmonary embolism topic on Cardio Master', url: 'https://cardio-master.vercel.app/learn/pe' }] },
 };

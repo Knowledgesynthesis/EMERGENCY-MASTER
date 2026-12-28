@@ -16,7 +16,7 @@ const NotePage = lazy(() => import('@/pages/NotePage'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 
 const OLD: [string, string][] = [
-  ['/acs', '/learn/acute-coronary'], ['/stroke', '/learn/stroke'], ['/sepsis', '/learn/sepsis'], ['/dka-hhs', '/learn/dka-hhs'], ['/pe', '/learn/pe-diagnosis'], ['/pneumonia', '/learn/pneumonia'],
+  ['/acs', '/learn/acute-coronary'], ['/stroke', '/learn/stroke'], ['/sepsis', '/learn/sepsis'], ['/dka-hhs', '/learn/dka-hhs'], ['/pe', '/learn/chest-pain'], ['/pneumonia', '/learn/pneumonia'],
   ['/acute-abdomen', '/learn/belly-pain'], ['/ectopic', '/learn/early-pregnancy'], ['/preeclampsia', '/learn/late-pregnancy'], ['/assessment', '/practice'], ['/glossary', '/flashcards'], ['/settings', '/sources'],
 ];
 
