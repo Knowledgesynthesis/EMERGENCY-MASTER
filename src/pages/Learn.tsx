@@ -37,13 +37,13 @@ export default function Learn() {
                 </Link>
               );
             })}
-            {pid === 'first' && NOTES.map((n) => (
+            {NOTES.filter((n) => n.pillar === pid).map((n) => (
               <Link key={n.id} to={`/learn/${n.id}`}>
                 <Card className="flex h-full gap-3 border-dashed p-4 transition hover:-translate-y-0.5 hover:shadow-md">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ background: `hsl(${n.hue} 70% 50% / .15)` }}><TopicIcon name={n.icon} className="h-5 w-5" style={{ color: `hsl(${n.hue} 65% 40%)` }} /></span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold">{n.name}</span>
-                    <span className="block text-sm text-muted-foreground">Guideline links and the author's notes</span>
+                    <span className="block text-sm text-muted-foreground">{n.blurb}</span>
                   </span>
                 </Card>
               </Link>

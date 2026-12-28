@@ -60,12 +60,12 @@ export default function Home() {
                     <Ring value={v} size={34} stroke={4} color={`hsl(${t.hue} 65% 45%)`} label={`${t.name} ${Math.round(v * 100)}%`} />
                   </Link>
                 ))}
-                {pid === 'first' && NOTES.map((n) => (
+                {NOTES.filter((n) => n.pillar === pid).map((n) => (
                   <Link key={n.id} to={`/learn/${n.id}`} className="flex min-w-0 items-center gap-3 rounded-xl p-1.5 hover:bg-muted">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: `hsl(${n.hue} 70% 50% / .15)` }}><TopicIcon name={n.icon} className="h-5 w-5" style={{ color: `hsl(${n.hue} 65% 40%)` }} /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-medium">{n.name}</span>
-                      <span className="block truncate text-xs text-muted-foreground">Guideline links and the author's notes</span>
+                      <span className="block truncate text-xs text-muted-foreground">{n.blurb}</span>
                     </span>
                   </Link>
                 ))}

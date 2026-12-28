@@ -6,6 +6,7 @@ import { TOPICS, PILLARS } from '@/content/topics';
 import { QUESTIONS } from '@/content/questions';
 import { CASES } from '@/content/cases';
 import { FLASHCARDS } from '@/content/flashcards';
+import { NOTES } from '@/content/notes';
 import * as M from '@/lib/clinical';
 
 const errs: string[] = [];
@@ -43,7 +44,7 @@ for (const t of TOPICS) {
   for (const k of t.tools) { usedTools.add(k); if (!toolKeys.has(k)) fail(`topic ${t.id} unknown tool ${k}`); }
   if (!t.tools.length) fail(`topic ${t.id} has no tools`);
   if (!t.facts.length || !t.traps.length || !t.bigIdeas.length) fail(`topic ${t.id} missing facts, traps or ideas`);
-  t.facts.forEach((f, i) => { refs(`topic ${t.id} fact ${i + 1}`, f.src); for (const m of f.body.matchAll(/\[\[([a-z-]+)\]\]/g)) if (!TOPICS.some((x) => x.id === m[1])) fail(`topic ${t.id} fact ${i + 1}: unknown link ${m[1]}`); });
+  t.facts.forEach((f, i) => { refs(`topic ${t.id} fact ${i + 1}`, f.src); for (const m of f.body.matchAll(/\[\[([a-z-]+)\]\]/g)) if (!TOPICS.some((x) => x.id === m[1]) && !NOTES.some((x) => x.id === m[1])) fail(`topic ${t.id} fact ${i + 1}: unknown link ${m[1]}`); });
 }
 
 const qIds = new Set<string>();
