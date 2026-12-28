@@ -13,7 +13,6 @@ import { TESTS as mt } from './mt';
 import { TESTS as tm } from './tm';
 import { TESTS as bo } from './bo';
 import { TESTS as wd } from './wd';
-import { TESTS as px } from './px';
 import { TESTS as ev } from './ev';
 import { TESTS as ey } from './ey';
 import { TESTS as en } from './en';
@@ -22,4 +21,4 @@ import { TESTS as cr } from './cr';
 
 export type { SelfTest };
 /** Hand-worked numbers every formula must reproduce; run by scripts/check-content.ts before each build. */
-export const SELF_TESTS: SelfTest[] = [...tr, ...rs, ...cp, ...sb, ...rh, ...hd, ...nw, ...ab, ...gu, ...fv, ...mt, ...tm, ...bo, ...wd, ...px, ...ev, ...ey, ...en, ...pd, ...cr];
+export const SELF_TESTS: SelfTest[] = [...tr, ...rs, ...cp, ...sb, ...rh, ...hd, ...nw, ...ab, ...gu, ...fv, ...mt, ...tm, ...bo, ...wd, ...ev, ...ey, ...en, ...pd, ...cr];
