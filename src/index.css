@@ -8,7 +8,9 @@
     --foreground: 222.2 84% 4.9%;
     --card: 0 0% 100%;
     --card-foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 174 72% 26%;
     --primary-foreground: 210 40% 98%;
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
@@ -20,16 +22,18 @@
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
+    --ring: 174 72% 26%;
     --radius: 0.5rem;
   }
 
   .dark {
     --background: 222.2 84% 4.9%;
     --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
+    --card: 222.2 84% 7%;
     --card-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 170 55% 60%;
     --primary-foreground: 222.2 47.4% 11.2%;
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
@@ -41,7 +45,7 @@
     --destructive-foreground: 210 40% 98%;
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
+    --ring: 170 55% 60%;
   }
 }
 
@@ -51,17 +55,10 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
 
-@layer utilities {
-  .container-custom {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
-  }
-}
-
-/* Custom scrollbar for dark mode */
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -72,9 +69,43 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-accent rounded-full;
+  @apply bg-muted-foreground/30 rounded-md;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-accent/80;
+  @apply bg-muted-foreground/50;
+}
+
+@layer utilities {
+  .fade-in { animation: fade-in 0.25s ease-out both; }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+}
+@keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+html { -webkit-tap-highlight-color: transparent; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+/* Range inputs drawn the same in light and dark, whatever the accent color */
+input[type='range'] {
+  -webkit-appearance: none; appearance: none; height: 22px; background: transparent; cursor: pointer;
+  --track: linear-gradient(to right, var(--acc, hsl(var(--primary))) var(--pct, 0%), hsl(var(--muted-foreground) / 0.3) var(--pct, 0%));
+}
+input[type='range']::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: var(--track); }
+input[type='range']::-moz-range-track { height: 6px; border-radius: 999px; background: var(--track); }
+input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 999px; border: 2px solid hsl(var(--background)); background: var(--acc, hsl(var(--primary))); box-shadow: 0 0 0 1px hsl(var(--foreground) / 0.25); }
+input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius: 999px; border: 2px solid hsl(var(--background)); background: var(--acc, hsl(var(--primary))); box-shadow: 0 0 0 1px hsl(var(--foreground) / 0.25); }
+input[type='range']:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; border-radius: 6px; }
+
+/* On wide screens a full-width drawing would grow to three times its size, labels included */
+@media (min-width: 700px) {
+  main svg.w-full[role='img']:not([class*='max-w-']) { max-width: 600px; margin-inline: auto; display: block; }
+}
+
+/* Long medical words must never widen a phone page: grid cells may shrink, and words break with a hyphen. */
+@layer base {
+  main .grid > * { min-width: 0; }
+  main { overflow-wrap: break-word; }
+  main button { hyphens: auto; }
 }
