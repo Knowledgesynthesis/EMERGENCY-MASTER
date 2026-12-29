@@ -38,7 +38,7 @@ export function Monitor({ v, rhythm, alarm = {}, pulse = true, seed = 1, label =
         <path d={pleth} fill="none" stroke={B} strokeWidth={1.6} strokeLinejoin="round" />
         <path d={resp} fill="none" stroke={shows ? W : Y} strokeWidth={1.5} strokeLinejoin="round" />
       </svg>
-      <div className="mt-1.5 grid grid-cols-3 gap-1.5 sm:grid-cols-6">
+      <div className="mt-1.5 grid grid-cols-3 gap-1.5">
         <Num label="HR" value={f(hr)} color={G} alarm={alarm.hr} />
         <Num label="BP" value={pulse && v.sbp > 0 ? `${f(v.sbp)}/${f(v.dbp)}` : '--'} color={R} alarm={alarm.bp} />
         <Num label="MAP" value={pulse && v.sbp > 0 ? map : '--'} color={R} />

@@ -340,7 +340,7 @@ function ChildDkaFluids() {
           <Verdict tone={brain.n >= 2 ? 'stop' : 'warn'} title={`Brain-injury risk markers in this example gas: ${brain.n}`}>
             {brain.hits.join(', ')}. If the head changes during treatment, treat before imaging: mannitol {osmo.mannitolG} to {osmo.mannitolGHigh} g, or 3% saline {osmo.salineMl} to {osmo.salineMlHigh} mL over 10 to 15 minutes.
           </Verdict>
-          <p className="rounded-xl bg-muted/60 p-3 text-sm"><b>Why the rate is not the whole story:</b> PECARN FLUID randomised 1389 episodes to fast or slow rehydration with 0.45% or 0.9% saline. Mental status fell below a score of 14 in 3.5% and brain injury happened in 0.9%, with no difference between the arms (fast against slow, relative risk 0.76, 95% CI 0.44 to 1.33). Pick a rate, write it down, and watch the child.</p>
+          <p className="rounded-xl bg-muted/60 p-3 text-sm"><b>Why the rate is not the whole story:</b> PECARN FLUID randomized 1389 episodes to fast or slow rehydration with 0.45% or 0.9% saline. Mental status fell below a score of 14 in 3.5% and brain injury happened in 0.9%, with no difference between the arms (fast against slow, relative risk 0.76, 95% CI 0.44 to 1.33). Pick a rate, write it down, and watch the child.</p>
         </div>
       </div>
     </Frame>
@@ -496,7 +496,7 @@ function Thermometer({ score, band, tone }: { score: number; band: string; tone:
       <text x={246} y={94} fontSize={12} fontWeight={700} fill="currentColor" textAnchor="middle">{band}</text>
       <text x={246} y={126} fontSize={9} fill="currentColor" className="text-muted-foreground" textAnchor="middle">a tie between illness and</text>
       <text x={246} y={138} fontSize={9} fill="currentColor" className="text-muted-foreground" textAnchor="middle">thyrotoxicosis scores high,</text>
-      <text x={246} y={150} fontSize={9} fill="currentColor" className="text-muted-foreground" textAnchor="middle">in favour of treating</text>
+      <text x={246} y={150} fontSize={9} fill="currentColor" className="text-muted-foreground" textAnchor="middle">in favor of treating</text>
     </svg>
   );
 }
@@ -522,7 +522,7 @@ function StormScore() {
           <Slider label="Heart rate" value={hr} min={70} max={190} step={1} unit=" /min" onChange={setHr} hint={`${bwpsHr(hr)} points`} />
           <Segmented label="Central nervous system" value={String(cns)} onChange={(v) => setCns(Number(v) as 0 | 10 | 20 | 30)} options={[{ v: '0', l: 'None' }, { v: '10', l: 'Agitated' }, { v: '20', l: 'Delirium' }, { v: '30', l: 'Seizure or coma' }]} />
           <Segmented label="Gut" value={String(gi)} onChange={(v) => setGi(Number(v) as 0 | 10 | 20)} options={[{ v: '0', l: 'None' }, { v: '10', l: 'Vomiting or pain' }, { v: '20', l: 'Jaundice' }]} />
-          <Segmented label="Heart failure" value={String(chf)} onChange={(v) => setChf(Number(v) as 0 | 5 | 10 | 15)} options={[{ v: '0', l: 'None' }, { v: '5', l: 'Oedema' }, { v: '10', l: 'Crackles' }, { v: '15', l: 'Pulmonary edema' }]} />
+          <Segmented label="Heart failure" value={String(chf)} onChange={(v) => setChf(Number(v) as 0 | 5 | 10 | 15)} options={[{ v: '0', l: 'None' }, { v: '5', l: 'Edema' }, { v: '10', l: 'Crackles' }, { v: '15', l: 'Pulmonary edema' }]} />
           <div className="grid grid-cols-2 gap-2">
             <Toggle label="Atrial fibrillation" on={af === 10} onChange={(v) => setAf(v ? 10 : 0)} hint="10 points" />
             <Toggle label="A precipitant" on={trigger === 10} onChange={(v) => setTrigger(v ? 10 : 0)} hint="Infection, surgery, contrast, stopping the drug" />

@@ -876,7 +876,7 @@ export const PATTERNS: Pattern[] = [
       { w: 'qrs', s: 0, p: 0.3, e: 0.6, amp: 0.7, dir: dir(-10, -0.95) },
       { w: 'qrs', s: 0.25, p: 0.55, e: 0.85, amp: 1.0, dir: dir(40, -0.6) },
     ], st: scale(dir(0, 0.85), 0.1), tAmp: 0.12, tZ: 0.4 },
-    leads: ['V1', 'V2', 'V3', 'V4'], criteria: ['QS waves V1-V4 with persistent STE weeks after MI', 'Small T waves relative to QRS (low T/QRS ratio) favour aneurysm over acute STEMI', 'Compare with old ECGs; troponin trend and echo decide'], src: ['eg-udmi4'] },
+    leads: ['V1', 'V2', 'V3', 'V4'], criteria: ['QS waves V1-V4 with persistent STE weeks after MI', 'Small T waves relative to QRS (low T/QRS ratio) favor aneurysm over acute STEMI', 'Compare with old ECGs; troponin trend and echo decide'], src: ['eg-udmi4'] },
   { id: 'neonate', name: 'Normal neonate (right-ventricular dominance)', group: 'Normal', rate: 140,
     beat: { pr: 100, qrs: 60, qt: 260, axis: 125, zQrs: 0.5, qrsAmp: 1.4, tAxis: 40, tZ: -0.5, tAmp: 0.25 },
     leads: ['V1', 'V6', 'I', 'aVF'], criteria: ['Right axis and tall R in V1 are normal at birth', 'T in V1 is normally negative after the first week; upright T in V1 from then until adolescence suggests RVH', 'Use age-specific normal limits (see Children pillar)'], src: ['eg-rijnbeek'] },

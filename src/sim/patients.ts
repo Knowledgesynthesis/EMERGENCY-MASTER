@@ -81,7 +81,7 @@ export const PATIENTS: ShiftPatient[] = [
     worse: [{ at: 120, text: 'The pain has eased. That is not good news: more than six hours have passed.', v: {} }],
     acts: [
       { id: 'exam', label: 'Ask to speak with him alone and examine all of him', min: 5, out: 'The left testicle is high, hard and tender. No cremasteric reflex.', kind: 'key' },
-      { id: 'uro', label: 'Call urology: torsion, theater now', min: 3, out: 'On the way. The room is being prepared.', kind: 'key', after: 'exam', early: 'Urology asks what you found. You have not looked.' },
+      { id: 'uro', label: 'Call urology: torsion, operating room now', min: 3, out: 'On the way. The room is being prepared.', kind: 'key', after: 'exam', early: 'Urology asks what you found. You have not looked.' },
       { id: 'pain', label: 'Pain relief by vein', min: 1, out: 'Better.', kind: 'ok' },
       { id: 'us', label: 'Doppler ultrasound first', min: 1, back: 60, out: 'No flow on the left. The hour went by as well.', kind: 'waste' },
       { id: 'ct', label: 'CT of the belly for appendicitis', min: 1, back: 75, out: 'Normal appendix. The scan ended above the problem.', kind: 'waste' },

@@ -120,7 +120,7 @@ export const ORDERS: Record<Order, { l: string; min: number; good: boolean; why:
   test: { l: 'Pregnancy test', min: 1, good: true, why: 'Two lines on a strip turn a faint into an ectopic.' },
   probe: { l: 'Probe on the right upper belly', min: 1, good: true, why: 'Black fluid between liver and kidney: blood.' },
   iv: { l: 'Two large IVs, crossmatch', min: 2, good: true, why: 'Lines before the veins collapse.' },
-  call: { l: 'Call gynecology and theater', min: 1, good: true, why: 'The room needs 15 minutes to be ready, so the call comes early.' },
+  call: { l: 'Call gynecology and the operating room', min: 1, good: true, why: 'The room needs 15 minutes to be ready, so the call comes early.' },
   blood: { l: 'O-negative blood, 1 unit', min: 3, good: true, why: 'Replaces what leaks and carries oxygen.' },
   warm: { l: 'Blankets, warm fluids', min: 1, good: true, why: 'Cold blood does not clot.' },
   saline: { l: 'Two liters of saline', min: 6, good: false, why: 'It thins the clotting factors, and it carries no oxygen.' },
