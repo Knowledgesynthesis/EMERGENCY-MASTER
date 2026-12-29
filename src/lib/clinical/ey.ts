@@ -67,7 +67,7 @@ export const AGENTS: Record<Agent, { name: string; ph: number; depot: number; so
 };
 export interface WashLog { on: [number, number | null][]; sweep: number | null }
 export const washing = (log: WashLog, t: number) => log.on.some(([a, b]) => t >= a && (b === null || t < b));
-export const washLitres = (log: WashLog, t: number, lph: number) => log.on.reduce((s, [a, b]) => s + Math.max(0, Math.min(t, b ?? t) - a), 0) * (lph / 60);
+export const washLiters = (log: WashLog, t: number, lph: number) => log.on.reduce((s, [a, b]) => s + Math.max(0, Math.min(t, b ?? t) - a), 0) * (lph / 60);
 /** Steps of 0.25 minutes. s and d are distances from pH 7.1 at the surface and in the tissue. */
 export function washPh(agent: Agent, log: WashLog, t: number, lph: number): number {
   const A = AGENTS[agent]; const gap = A.ph - 7.1; let s = gap, d = gap * A.depot, grit = A.solid ? 0.09 : 0;

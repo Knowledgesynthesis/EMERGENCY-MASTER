@@ -27,7 +27,6 @@ const sources: Source[] = [
   S('acg', 'Bajaj JS and others. ACG clinical guideline: hepatic encephalopathy. Am J Gastroenterol 2026', 2026, 'https://doi.org/10.14309/ajg.0000000000003899', 'abstract; recommendations read in an Epocrates summary'),
   S('chop', 'Children’s Hospital of Philadelphia pathway. Neonatal hyperammonemia', 2026, 'https://www.chop.edu/clinical-pathway/neonatal-hyperammonemia-clinical-pathway', 'hospital guideline'),
   S('nmdarkid', 'Isolated psychiatric symptoms in children with anti-NMDA receptor encephalitis. Pediatr Neurol 2024', 2024, 'https://pubmed.ncbi.nlm.nih.gov/39094249/', 'abstract only'),
-  S('nmdar', 'Titulaer MJ and others. Treatment and prognostic factors in anti-NMDA receptor encephalitis. Lancet Neurol 2013', 2013, 'https://pubmed.ncbi.nlm.nih.gov/23290630/', 'abstract only'),
   S('bts', 'O’Driscoll BR and others. BTS guideline for oxygen use in adults, 2017', 2017, 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5531304'),
   S('niv', 'Davidson AC and others. BTS/ICS guideline for ventilatory management of acute hypercapnic respiratory failure. Thorax 2016', 2016, 'https://thorax.bmj.com/content/71/Suppl_2/ii1'),
   S('rch', 'Royal Children’s Hospital Melbourne. Intussusception', 2025, 'https://www.rch.org.au/clinicalguide/guideline_index/intussusception/', 'hospital guideline'),

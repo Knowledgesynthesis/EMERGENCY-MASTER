@@ -11,6 +11,18 @@ import { Ring } from '@/components/ui/Ring';
 import { TopicIcon } from '@/components/ui/TopicIcon';
 
 const CHANGED: string[] = [
+  "A stroke in the left brain droops the RIGHT side of the face. The old app drew it on the left, twice.",
+  "A new left bundle branch block no longer counts as a heart attack by itself. The modified Sgarbossa rule decides.",
+  "DKA has new limits since 2024: glucose from 200 mg/dL or known diabetes, ketones from 3 mmol/L. HHS starts at an effective osmolality over 300.",
+  "No hCG level rules out an ectopic pregnancy, and none is a reason to withhold the ultrasound. The old app taught a cutoff of 1,500 to 2,000.",
+  "\"Severe sepsis\" has been retired since 2016. Children have their own criteria (Phoenix, 2024), and adults a new SOFA-2 (2025).",
+  "Infant CPR: the two-finger technique is gone. Use both thumbs or the heel of one hand (AHA 2025).",
+  "Trauma starts with x: stop the bleeding you can see, then the airway (ATLS, 11th edition, 2025).",
+  "Children have their own neck rule (PECARN, 2024), so most injured necks need no CT.",
+  "One head CT raises a child's risk of a brain tumor: about one extra tumor in 1,266 scans (JAMA, November 2026).",
+  "Stroke 2026: clot removal now reaches patients with large damage on CT, up to 24 hours.",
+  "Andexanet has left the US market. For factor Xa blockers the answer is 4-factor concentrate.",
+  "All four Kocher criteria do not mean 99% septic hip. Newer cohorts found 59 to 67%.",
 ];
 
 export default function Home() {
@@ -27,9 +39,10 @@ export default function Home() {
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
           <div className="min-w-0 flex-1">
             <h1 className="text-3xl font-bold tracking-tight">Emergency Master</h1>
-            <p className="mt-2 max-w-xl text-muted-foreground">Emergency medicine for children and adults.</p>
+            <p className="mt-2 max-w-xl text-muted-foreground">Emergency medicine for children and adults, from the door to the way home: triage a line of walk-ins, run a code, a DKA or a septic shock against the clock, read generated tracings, films, CTs and ultrasound, press the ankle that hurts, follow a baby with a fever day by day, and leave each page with a dose, a cutoff and a place to go. Then run a whole shift. Every fact links to its source.</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <Link to={`/learn/${next.id}`} className="inline-flex items-center gap-1 rounded-xl bg-primary px-4 py-2 font-medium text-primary-foreground">{overall > 0 ? 'Continue' : 'Start'}: {next.name} <ArrowRight className="h-4 w-4" /></Link>
+              <Link to="/shift" className="inline-flex items-center gap-1 rounded-xl border px-4 py-2 font-medium">Run one shift</Link>
               <Link to="/practice" className="inline-flex items-center gap-1 rounded-xl border px-4 py-2 font-medium">Quiz me</Link>
             </div>
           </div>

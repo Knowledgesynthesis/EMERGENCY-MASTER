@@ -219,7 +219,7 @@ function DkaRun() {
   const series = (f: (s: DkaState) => number) => hist.map((s, i) => [i, f(s)] as [number, number]);
   const alarm = { hr: st.hr > 130 || st.hr < 50, bp: st.sbp < 90, spo2: false, rr: st.rr > 28, gcs: st.gcs < 14 };
   return (
-    <Frame id="dka-run" title="Run the hyperglycaemic crisis" sub="Order the fluid, the insulin, the potassium and the dextrose, then move the clock an hour at a time and read what the body does." src={['mt-ada24', 'mt-ispad', 'mt-ccjm']}>
+    <Frame id="dka-run" title="Run the hyperglycemic crisis" sub="Order the fluid, the insulin, the potassium and the dextrose, then move the clock an hour at a time and read what the body does." src={['mt-ada24', 'mt-ispad', 'mt-ccjm']}>
       <Segmented value={kind} onChange={reset} options={SCENARIOS} label="Patient" />
       <p className="mt-2 text-sm text-muted-foreground">{base.label}. Weight {setup.weightKg} kg.</p>
       <div className="mt-3 grid gap-4 lg:grid-cols-2">
@@ -333,7 +333,7 @@ function ChildDkaFluids() {
             ['Maintenance (Holliday-Segar)', `${m.perHour} mL/h`],
             [`Deficit less bolus over ${hours} h, plus maintenance`, `${f.hourly} mL/h`],
             ['Canadian single rate, deficit 10% over 36 h', `${cps.perKg} mL/kg/h = ${f.cps} mL/h`],
-            ['Potassium in the fluid, once urine is passed', `${f.kMmolPerLitre} mmol/L, up to ${f.maxKPerHour} mmol/h`],
+            ['Potassium in the fluid, once urine is passed', `${f.kMmolPerLiter} mmol/L, up to ${f.maxKPerHour} mmol/h`],
             ['Bag one (no dextrose) : bag two (12.5%)', `${f.bagOne} : ${f.bagTwo} mL/h`],
           ]} />
           <Verdict tone="info" title="Insulin, and when">0.05 to 0.1 U/kg/h starting an hour after the fluid, and never as a bolus. {weight ? `For ${weight} kg that is ${round(0.05 * weight, 1)} to ${round(0.1 * weight, 1)} units an hour.` : ''} Add dextrose at a glucose of 250 to 300 mg/dL, or sooner if the fall is steeper than 90 mg/dL an hour.</Verdict>
@@ -407,7 +407,7 @@ function SugarFix() {
             <div className="flex flex-wrap gap-1.5">
               {CRITICAL.map((c) => <Chip key={c} on={picked.includes(c)} onClick={() => setPicked((p) => (p.includes(c) ? p.filter((x) => x !== c) : [...p, c]))}>{c}</Chip>)}
             </div>
-            <p className="mt-2 text-xs text-muted-foreground" aria-live="polite">{picked.length} of {CRITICAL.length} chosen. Insulin reads falsely low in many hyperinsulinaemic children, so beta-hydroxybutyrate and free fatty acids are the sensitive pair: both suppressed at a glucose under 50 mg/dL, with a glucose rise over 30 mg/dL after glucagon, makes the diagnosis. Never let the sample delay the sugar.</p>
+            <p className="mt-2 text-xs text-muted-foreground" aria-live="polite">{picked.length} of {CRITICAL.length} chosen. Insulin reads falsely low in many hyperinsulinemic children, so beta-hydroxybutyrate and free fatty acids are the sensitive pair: both suppressed at a glucose under 50 mg/dL, with a glucose rise over 30 mg/dL after glucagon, makes the diagnosis. Never let the sample delay the sugar.</p>
           </div>
         </div>
       </div>
@@ -421,7 +421,7 @@ interface AdrenalCase { id: string; label: string; age: number; weight: number; 
 const ADRENAL: AdrenalCase[] = [
   { id: 'baby', label: 'Newborn, vomiting', age: 0.05, weight: 3.6, story: '19 days old, vomiting for two days, 200 g below birth weight, grey and sleepy.', v: { hr: 186, sbp: 54, rr: 58, gcs: 13, tempC: 36.2 }, labs: [['Sodium', '121 mEq/L', 'low'], ['Potassium', '7.3 mEq/L', 'high'], ['Glucose', '38 mg/dL', 'low'], ['pH', '7.22', 'low']], extra: 'Take cortisol, ACTH, 17-hydroxyprogesterone, aldosterone and renin before the first dose. Genitalia look ordinary in a boy, which is why boys present collapsed.' },
   { id: 'child', label: 'Child on steroids', age: 6, weight: 21, story: 'Six years old, on hydrocortisone for known adrenal insufficiency, vomiting since yesterday and could not keep the morning dose down.', v: { hr: 158, sbp: 72, rr: 32, gcs: 14, tempC: 38.4 }, labs: [['Sodium', '129 mEq/L', 'low'], ['Potassium', '5.8 mEq/L', 'high'], ['Glucose', '48 mg/dL', 'low'], ['pH', '7.29', 'low']], extra: 'Vomiting that keeps the dose down is a crisis in waiting. At home the rule is double the dose above 38 C and triple it above 39 C.' },
-  { id: 'adult', label: 'Adult on prednisone', age: 61, weight: 68, story: '61 years old, prednisone 7.5 mg daily for rheumatoid arthritis, a day of vomiting, cold and clammy, no response to 2 litres of fluid.', v: { hr: 124, sbp: 76, rr: 26, gcs: 15, tempC: 37.8 }, labs: [['Sodium', '133 mEq/L', 'low'], ['Potassium', '4.6 mEq/L'], ['Glucose', '58 mg/dL', 'low'], ['pH', '7.33', 'low']], extra: 'Steroid-induced crisis has no pigment and usually a normal potassium, because aldosterone is intact. The 2024 guideline says to treat on suspicion whatever the steroid\u2019s dose or route.' },
+  { id: 'adult', label: 'Adult on prednisone', age: 61, weight: 68, story: '61 years old, prednisone 7.5 mg daily for rheumatoid arthritis, a day of vomiting, cold and clammy, no response to 2 liters of fluid.', v: { hr: 124, sbp: 76, rr: 26, gcs: 15, tempC: 37.8 }, labs: [['Sodium', '133 mEq/L', 'low'], ['Potassium', '4.6 mEq/L'], ['Glucose', '58 mg/dL', 'low'], ['pH', '7.33', 'low']], extra: 'Steroid-induced crisis has no pigment and usually a normal potassium, because aldosterone is intact. The 2024 guideline says to treat on suspicion whatever the steroid\u2019s dose or route.' },
 ];
 function AdrenalCrisis() {
   const [id, setId] = useState('baby');
@@ -432,7 +432,7 @@ function AdrenalCrisis() {
   const steps = [
     { k: 'sample', l: 'Draw the sample', why: c.extra },
     { k: 'steroid', l: `Hydrocortisone ${h.initial} mg`, why: `${h.label}: ${h.initial} mg at once, then ${h.q6} every 6 hours. By surface area it is 50 to 100 mg/m2, then the same over 24 hours in 6-hourly doses.` },
-    { k: 'fluid', l: `0.9% saline ${c.age > 16 ? '1000 mL in the first hour' : `${Math.round(10 * c.weight)} to ${Math.round(20 * c.weight)} mL`}`, why: c.age > 16 ? 'A litre of isotonic saline in the first hour, then by need.' : 'Children: 10 to 20 mL/kg, repeatable to 60 mL/kg in the first hour in shock, then deficit and maintenance over 24 hours with saline and 5% glucose. Keep the sodium rise under 8 mEq/L in 24 hours.' },
+    { k: 'fluid', l: `0.9% saline ${c.age > 16 ? '1000 mL in the first hour' : `${Math.round(10 * c.weight)} to ${Math.round(20 * c.weight)} mL`}`, why: c.age > 16 ? 'A liter of isotonic saline in the first hour, then by need.' : 'Children: 10 to 20 mL/kg, repeatable to 60 mL/kg in the first hour in shock, then deficit and maintenance over 24 hours with saline and 5% glucose. Keep the sodium rise under 8 mEq/L in 24 hours.' },
     { k: 'sugar', l: `Dextrose ${dex.strength}% ${dex.lowMl} to ${dex.highMl} mL`, why: '0.25 to 0.5 g/kg, then keep dextrose in the maintenance fluid and recheck at 15 and 30 minutes.' },
     { k: 'k', l: 'Deal with the potassium on its ECG', why: 'Calcium only if the ECG is changed; otherwise the steroid and the salt will bring it down. Insulin with glucose treats the number and leaves the cause.' },
   ];
@@ -522,7 +522,7 @@ function StormScore() {
           <Slider label="Heart rate" value={hr} min={70} max={190} step={1} unit=" /min" onChange={setHr} hint={`${bwpsHr(hr)} points`} />
           <Segmented label="Central nervous system" value={String(cns)} onChange={(v) => setCns(Number(v) as 0 | 10 | 20 | 30)} options={[{ v: '0', l: 'None' }, { v: '10', l: 'Agitated' }, { v: '20', l: 'Delirium' }, { v: '30', l: 'Seizure or coma' }]} />
           <Segmented label="Gut" value={String(gi)} onChange={(v) => setGi(Number(v) as 0 | 10 | 20)} options={[{ v: '0', l: 'None' }, { v: '10', l: 'Vomiting or pain' }, { v: '20', l: 'Jaundice' }]} />
-          <Segmented label="Heart failure" value={String(chf)} onChange={(v) => setChf(Number(v) as 0 | 5 | 10 | 15)} options={[{ v: '0', l: 'None' }, { v: '5', l: 'Oedema' }, { v: '10', l: 'Crackles' }, { v: '15', l: 'Pulmonary oedema' }]} />
+          <Segmented label="Heart failure" value={String(chf)} onChange={(v) => setChf(Number(v) as 0 | 5 | 10 | 15)} options={[{ v: '0', l: 'None' }, { v: '5', l: 'Oedema' }, { v: '10', l: 'Crackles' }, { v: '15', l: 'Pulmonary edema' }]} />
           <div className="grid grid-cols-2 gap-2">
             <Toggle label="Atrial fibrillation" on={af === 10} onChange={(v) => setAf(v ? 10 : 0)} hint="10 points" />
             <Toggle label="A precipitant" on={trigger === 10} onChange={(v) => setTrigger(v ? 10 : 0)} hint="Infection, surgery, contrast, stopping the drug" />
@@ -593,7 +593,7 @@ function KEcg() {
           </Verdict>
           <Verdict tone="warn" title="The ECG is insensitive and does not track the level">A normal tracing does not make a potassium of 6.8 safe, so urgent treatment never rests on the ECG alone. Read backwards instead: a wide QRS or a sine wave at any level means calcium now. Get the 12-lead at 6.0 or above and the monitor on at 6.5.</Verdict>
           {calcium && <Verdict tone="ok" title="Calcium: what just changed, and what did not">The QRS narrowed within three minutes, and the potassium is still {k.toFixed(1)}. It lasts 30 to 60 minutes, so repeat it if the QRS widens again, and start the shift in the same breath. {dose}.</Verdict>}
-          <p className="rounded-xl bg-muted/60 p-3 text-sm"><b>Dose:</b> {dose}. Chloride in arrest and peri-arrest through a large or central line, gluconate for everyone else. After the ILCOR 2025 review the UK guideline moved calcium to a weak recommendation in both acute hyperkalaemia and arrest, and the American 2025 guidelines put it at class 2b in arrest: less certainty than the teaching implied, not a reason to withhold it from a wide QRS.</p>
+          <p className="rounded-xl bg-muted/60 p-3 text-sm"><b>Dose:</b> {dose}. Chloride in arrest and peri-arrest through a large or central line, gluconate for everyone else. After the ILCOR 2025 review the UK guideline moved calcium to a weak recommendation in both acute hyperkalemia and arrest, and the American 2025 guidelines put it at class 2b in arrest: less certainty than the teaching implied, not a reason to withhold it from a wide QRS.</p>
           <p className="rounded-xl bg-muted/60 p-3 text-sm"><b>Digoxin:</b> in 161 digoxin-toxic patients, 23 received calcium with no significant dysrhythmia in the following hour and no excess mortality. The stone-heart teaching rests on older case reports.</p>
         </div>
       </div>
@@ -616,7 +616,7 @@ function KTreat() {
   const insulinRisk = on.includes('insulin') && glucose0 < 126;
   const soloAlbuterol = on.length === 1 && on[0] === 'albuterol';
   return (
-    <Frame id="k-treat" title="Calcium, insulin, salbutamol, binder, dialysis" sub="Choose a plan and watch six hours of potassium and glucose at once." src={['mt-ukka', 'mt-afp15k', 'mt-insdose']}>
+    <Frame id="k-treat" title="Calcium, insulin, albuterol, binder, dialysis" sub="Choose a plan and watch six hours of potassium and glucose at once." src={['mt-ukka', 'mt-afp15k', 'mt-insdose']}>
       <div className="grid gap-4 md:grid-cols-2">
         <div className="min-w-0 space-y-2">
           <Plot w={340} h={220} x={[0, 360]} y={[2.5, 9]} xLabel="minutes" yLabel="potassium mEq/L" xTicks={[0, 60, 120, 180, 240, 300, 360]} yTicks={[3, 4, 5, 6, 7, 8, 9]} title="Potassium over six hours with the chosen plan">
@@ -658,8 +658,8 @@ function KTreat() {
             <Verdict tone={endK > 6 ? 'stop' : endK > 5.5 ? 'warn' : 'ok'} title={`Potassium at six hours: ${endK.toFixed(1)} mEq/L`}>
               {removes ? 'A binder or dialysis is in the plan, so potassium is leaving the body and the level holds.' : 'Everything in this plan only shifts potassium into cells. It comes back out as the drugs wear off, which is why the guideline asks for levels at 1, 2, 4, 6 and 24 hours.'}
             </Verdict>
-            {soloAlbuterol && <Verdict tone="stop" title="Salbutamol alone">Nebulised salbutamol is an add-on and is specifically not recommended as monotherapy for a severe level.</Verdict>}
-            {insulinRisk && <Verdict tone="warn" title="This patient will go hypoglycaemic">A glucose under 126 mg/dL before insulin is the trigger for 10% glucose at 50 mL/h for 5 hours. In 700 emergency department adults, 10 units caused hypoglycaemia in 17.6% against 11.2% with a smaller dose, for almost the same potassium fall.</Verdict>}
+            {soloAlbuterol && <Verdict tone="stop" title="Albuterol alone">Nebulised albuterol is an add-on and is specifically not recommended as monotherapy for a severe level.</Verdict>}
+            {insulinRisk && <Verdict tone="warn" title="This patient will go hypoglycemic">A glucose under 126 mg/dL before insulin is the trigger for 10% glucose at 50 mL/h for 5 hours. In 700 emergency department adults, 10 units caused hypoglycemia in 17.6% against 11.2% with a smaller dose, for almost the same potassium fall.</Verdict>}
             {on.includes('calcium') && <p className="rounded-xl bg-muted/60 p-3 text-sm">Calcium moves no potassium: the flat start of the curve after it is the point. It buys 30 to 60 minutes.</p>}
           </div>
         </div>
@@ -687,7 +687,7 @@ function KReplete() {
           <Slider label="Serum potassium" value={k} min={1.4} max={3.5} step={0.1} unit=" mEq/L" onChange={setK} accent={band.tone === 'stop' ? RED : AMBER} />
           <Slider label="Weight" value={weight} min={4} max={120} step={1} unit=" kg" onChange={setWeight} />
           <div className="grid grid-cols-2 gap-2">
-            <Toggle label="Adult" on={adult} onChange={setAdult} hint={adult ? 'Fixed mmol per litre and per hour.' : 'Child: mmol/kg/h.'} />
+            <Toggle label="Adult" on={adult} onChange={setAdult} hint={adult ? 'Fixed mmol per liter and per hour.' : 'Child: mmol/kg/h.'} />
             <Toggle label="Critical care" on={critical} onChange={setCritical} hint="Doubles the allowed rate, with monitoring." />
           </div>
           <Toggle label="By mouth" on={oral} onChange={setOral} hint="The safe route whenever the patient can swallow and the ECG is normal." />
@@ -710,7 +710,7 @@ function KReplete() {
           <Verdict tone={band.tone === 'stop' ? 'stop' : 'warn'} title={`${band.band}: ${k.toFixed(1)} mEq/L`}>{r.deficitNote}</Verdict>
           <Verdict tone="info" title="Line and monitoring">{r.line}</Verdict>
           <Verdict tone="warn" title="Magnesium is half the treatment">Low magnesium keeps potassium leaving in the urine, so replacement fails until it is corrected, and it is itself arrhythmogenic. {r.monitor}</Verdict>
-          <p className="rounded-xl bg-muted/60 p-3 text-sm"><b>Not every low potassium is a deficit.</b> Hypokalaemic and thyrotoxic periodic paralysis, salbutamol, insulin and alkalosis push potassium into cells with none lost, so hard replacement is followed by a rebound high level. Small doses, repeat levels, treat the trigger. A low phosphate beside the low potassium is the usual clue.</p>
+          <p className="rounded-xl bg-muted/60 p-3 text-sm"><b>Not every low potassium is a deficit.</b> Hypokalemic and thyrotoxic periodic paralysis, albuterol, insulin and alkalosis push potassium into cells with none lost, so hard replacement is followed by a rebound high level. Small doses, repeat levels, treat the trigger. A low phosphate beside the low potassium is the usual clue.</p>
         </div>
       </div>
     </Frame>
@@ -738,7 +738,7 @@ function SodiumRun() {
     setOrders((o) => ({ ...o, bolus: false }));
   };
   const three = threePct(weight, who === 'child' ? 'child' : 'adult');
-  const perLitre = adrogueMadias(513, 0, st.na, tbw(weight, who));
+  const perLiter = adrogueMadias(513, 0, st.na, tbw(weight, who));
   const pts = hist.map((s, i) => [i, s.na] as [number, number]);
   return (
     <Frame id="sodium-run" title="The sodium run: 24 hours in one plot" sub="Boluses for the symptoms, then watch the kidney take over and decide whether to pull the sodium back." src={['mt-afpna', 'mt-sumi', 'mt-ayus']}>
@@ -764,7 +764,7 @@ function SodiumRun() {
             <Stat label="Rise so far" value={`${round(st.rise, 1)}`} tone={st.rise > lim.cap24 ? RED : st.rise > lim.target ? AMBER : GREEN} />
             <Stat label="Urine mL/h" value={round(st.urineMlPerHour)} tone={st.urineMlPerHour > 100 ? AMBER : undefined} />
           </div>
-          <p className="text-sm text-muted-foreground">Symptoms: <b>{st.symptoms === 'severe' ? 'seizure and drowsiness' : st.symptoms === 'mild' ? 'headache and nausea only' : 'none'}</b>. Hour {st.t}. Each 100 mL bolus of 3% saline moves the sodium about {round(perLitre * 0.1, 1)} mEq/L in this patient, and a whole litre would move it {round(perLitre, 1)}.</p>
+          <p className="text-sm text-muted-foreground">Symptoms: <b>{st.symptoms === 'severe' ? 'seizure and drowsiness' : st.symptoms === 'mild' ? 'headache and nausea only' : 'none'}</b>. Hour {st.t}. Each 100 mL bolus of 3% saline moves the sodium about {round(perLiter * 0.1, 1)} mEq/L in this patient, and a whole liter would move it {round(perLiter, 1)}.</p>
         </div>
         <div className="min-w-0 space-y-2">
           <div className="grid grid-cols-2 gap-2">
@@ -798,7 +798,7 @@ function SodiumRun() {
 
 /* ───────────── 11. The gap solver: a new gas every time ───────────── */
 
-const DISORDERS = ['High-gap metabolic acidosis', 'Normal-gap (hyperchloraemic) metabolic acidosis', 'Metabolic alkalosis', 'Respiratory acidosis', 'Respiratory alkalosis', 'Wide osmolal gap'];
+const DISORDERS = ['High-gap metabolic acidosis', 'Normal-gap (hyperchloremic) metabolic acidosis', 'Metabolic alkalosis', 'Respiratory acidosis', 'Respiratory alkalosis', 'Wide osmolal gap'];
 function GapSolver() {
   const [seed, setSeed] = useState(3);
   const [picked, setPicked] = useState<string[]>([]);
@@ -845,7 +845,7 @@ function GapSolver() {
               <p className="rounded-xl bg-muted/60 p-3 text-sm">{read.winter.text} {read.delta.text}</p>
             </>
           ) : (
-            <p className="rounded-xl border border-dashed p-3 text-sm text-muted-foreground">Work out the gap first: sodium minus chloride minus bicarbonate, then add 2.5 for every 1 g/dL that albumin sits below 4. The reference range with modern analysers is 3 to 9, not the 8 to 16 most of us were taught.</p>
+            <p className="rounded-xl border border-dashed p-3 text-sm text-muted-foreground">Work out the gap first: sodium minus chloride minus bicarbonate, then add 2.5 for every 1 g/dL that albumin sits below 4. The reference range with modern analyzers is 3 to 9, not the 8 to 16 most of us were taught.</p>
           )}
         </div>
       </div>
@@ -865,14 +865,14 @@ function FreeWater() {
   const perHourRate = 0.5;
   const hours = perHourRate > 0 ? Math.max(24, Math.round((na - 145) / perHourRate)) : 48;
   const mlPerHour = round((deficit * 1000) / 48 + maintenance(weight).perHour, 0);
-  const perLitreD5 = adrogueMadias(0, 0, na, body);
+  const perLiterD5 = adrogueMadias(0, 0, na, body);
   return (
     <Frame id="free-water" title="Free water deficit" sub="How much water is missing, and how slowly it may go back." src={['mt-afpna', 'mt-hyperna', 'mt-rchhypernat']}>
       <Presets items={[{ l: '70 kg man, 162', v: { n: 162, w: 70, g: 'man' as Who } }, { l: '58 kg older woman, 155', v: { n: 155, w: 58, g: 'older-woman' as Who } }, { l: '7 kg infant, 168', v: { n: 168, w: 7, g: 'child' as Who } }, { l: '24 kg child, 152', v: { n: 152, w: 24, g: 'child' as Who } }]} onPick={(v) => { setNa(v.n); setWeight(v.w); setWho(v.g); }} />
       <div className="grid gap-4 md:grid-cols-2">
         <div className="min-w-0 space-y-2">
           <svg viewBox="0 0 340 190" className="h-auto w-full" role="img" aria-label="Total body water and the free water missing">
-            <title>{`Total body water ${round(body, 1)} litres with a deficit of ${round(deficit, 1)} litres at a sodium of ${round(na)}`}</title>
+            <title>{`Total body water ${round(body, 1)} liters with a deficit of ${round(deficit, 1)} liters at a sodium of ${round(na)}`}</title>
             <rect x={30} y={24} width={120} height={140} rx={8} fill={BLUE} opacity={0.14} stroke={BLUE} />
             <rect x={30} y={24 + 140 * clamp(deficit / Math.max(1, body), 0, 0.5)} width={120} height={140 * (1 - clamp(deficit / Math.max(1, body), 0, 0.5))} rx={8} fill={BLUE} opacity={0.4} />
             <text x={90} y={18} fontSize={10} textAnchor="middle" fill="currentColor" className="text-muted-foreground">total body water</text>
@@ -883,8 +883,8 @@ function FreeWater() {
             <text x={200} y={90} fontSize={10} fill="currentColor" className="text-muted-foreground">water fraction {child ? '0.6 (child)' : who === 'man' ? '0.6' : who === 'woman' ? '0.5' : who === 'older-man' ? '0.5' : '0.45'}</text>
             <text x={200} y={118} fontSize={10} fill="currentColor" className="text-muted-foreground">deficit = body water x</text>
             <text x={200} y={132} fontSize={10} fill="currentColor" className="text-muted-foreground">(sodium/140 - 1)</text>
-            <text x={200} y={160} fontSize={10} fill="currentColor" className="text-muted-foreground">each litre of 5% dextrose</text>
-            <text x={200} y={174} fontSize={10} fill="currentColor" className="text-muted-foreground">moves the sodium {round(perLitreD5, 1)} mEq/L</text>
+            <text x={200} y={160} fontSize={10} fill="currentColor" className="text-muted-foreground">each liter of 5% dextrose</text>
+            <text x={200} y={174} fontSize={10} fill="currentColor" className="text-muted-foreground">moves the sodium {round(perLiterD5, 1)} mEq/L</text>
           </svg>
           <Slider label="Sodium" value={na} min={146} max={190} step={1} unit=" mEq/L" onChange={setNa} />
           <Slider label="Weight" value={weight} min={3} max={120} step={1} unit=" kg" onChange={setWeight} />
@@ -898,13 +898,13 @@ function FreeWater() {
             ['Maximum fall', child ? '0.5 mEq/L/h, 10 to 12 a day' : 'about 12 mEq/L a day'],
             ['Hours to reach 145 at that limit', `${hours} h`],
           ]} />
-          <Verdict tone={na >= 170 ? 'stop' : na >= 150 ? 'warn' : 'info'} title={child ? (na >= 170 ? 'Severe (170 or more): a medical emergency' : na >= 150 ? 'Moderate (150 to 169)' : 'Mild (146 to 149)') : 'Adult hypernatraemia'}>
+          <Verdict tone={na >= 170 ? 'stop' : na >= 150 ? 'warn' : 'info'} title={child ? (na >= 170 ? 'Severe (170 or more): a medical emergency' : na >= 150 ? 'Moderate (150 to 169)' : 'Mild (146 to 149)') : 'Adult hypernatremia'}>
             {child
-              ? 'Replace the deficit over 48 hours on top of maintenance with 0.9% saline and 5% glucose, potassium once urine flows, and never faster than 0.5 mEq/L an hour. Severe hypernatraemia is corrected over several days with intensive care advice.'
-              : 'About 12 mEq/L a day. Acute symptomatic hypernatraemia may be corrected 1 to 2 mEq/L an hour for the first 6 to 8 hours to reach 145 within the day; correcting slower than 0.25 mEq/L an hour is itself associated with higher mortality.'}
+              ? 'Replace the deficit over 48 hours on top of maintenance with 0.9% saline and 5% glucose, potassium once urine flows, and never faster than 0.5 mEq/L an hour. Severe hypernatremia is corrected over several days with intensive care advice.'
+              : 'About 12 mEq/L a day. Acute symptomatic hypernatremia may be corrected 1 to 2 mEq/L an hour for the first 6 to 8 hours to reach 145 within the day; correcting slower than 0.25 mEq/L an hour is itself associated with higher mortality.'}
           </Verdict>
           <p className="rounded-xl bg-muted/60 p-3 text-sm"><b>Why can they not just drink?</b> An awake patient with free water and a sodium of {round(na)} either cannot reach a drink or cannot concentrate urine. Paired serum and urine osmolality separates them: under 300 mOsm/kg with polyuria means vasopressin is missing or not working, and a rise of 50% or more after desmopressin points to the central form. Urine more concentrated than serum means the water is leaving elsewhere: gut, skin or a feed with too much salt. Treatment does not wait for the result.</p>
-          <p className="rounded-xl bg-muted/60 p-3 text-sm"><b>In an infant</b>, ask how the feeds are made up, in scoops and in water. Too much powder gives hypernatraemia and too much water gives a seizure at a low sodium; both are a kitchen problem with a biochemical name.</p>
+          <p className="rounded-xl bg-muted/60 p-3 text-sm"><b>In an infant</b>, ask how the feeds are made up, in scoops and in water. Too much powder gives hypernatremia and too much water gives a seizure at a low sodium; both are a kitchen problem with a biochemical name.</p>
         </div>
       </div>
     </Frame>

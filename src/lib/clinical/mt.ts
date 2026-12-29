@@ -33,7 +33,7 @@ export const deltaRatio = (ag: number, hco3: number) => (fin(hco3) >= 23.5 ? Inf
 export function deltaBand(ag: number, hco3: number): { ratio: number; text: string } {
   const r = deltaRatio(ag, hco3);
   if (!Number.isFinite(r)) return { ratio: 0, text: 'Bicarbonate is not low: with a raised gap this is a gap acidosis sitting on top of an alkalosis or a high starting bicarbonate.' };
-  if (r < 0.4) return { ratio: r, text: 'Under 0.4: the bicarbonate fell further than the gap rose, so a normal-gap (hyperchloraemic) acidosis dominates.' };
+  if (r < 0.4) return { ratio: r, text: 'Under 0.4: the bicarbonate fell further than the gap rose, so a normal-gap (hyperchloremic) acidosis dominates.' };
   if (r < 0.8) return { ratio: r, text: '0.4 to 0.8: a high-gap and a normal-gap acidosis together.' };
   if (r <= 2) return { ratio: r, text: '0.8 to 2.0: a pure high-gap acidosis.' };
   return { ratio: r, text: 'Over 2.0: a metabolic alkalosis as well, or a high bicarbonate to begin with (chronic CO2 retention).' };
@@ -46,13 +46,13 @@ export function winterRead(hco3: number, pco2: number) {
   if (p < w.lo) return { tone: 'warn' as const, text: `pCO2 ${round(p)} is below the expected ${round(w.lo)} to ${round(w.hi)}: an added respiratory alkalosis (salicylate, sepsis, pain, pregnancy).` };
   return { tone: 'ok' as const, text: `pCO2 ${round(p)} sits inside the expected ${round(w.lo)} to ${round(w.hi)}: compensation is appropriate, not a second disorder.` };
 }
-/** Total body water in litres. Fractions: men 0.6, women 0.5, older men 0.5, older women 0.45, children 0.6. */
+/** Total body water in liters. Fractions: men 0.6, women 0.5, older men 0.5, older women 0.45, children 0.6. */
 export type Who = 'man' | 'woman' | 'older-man' | 'older-woman' | 'child';
 export const TBW_FRACTION: Record<Who, number> = { man: 0.6, woman: 0.5, 'older-man': 0.5, 'older-woman': 0.45, child: 0.6 };
 export const tbw = (weightKg: number, who: Who = 'man') => clamp(weightKg, 2, 300) * TBW_FRACTION[who];
-/** Adrogue-Madias: mEq/L the serum sodium moves per litre of this fluid. */
+/** Adrogue-Madias: mEq/L the serum sodium moves per liter of this fluid. */
 export const adrogueMadias = (infusateNa: number, infusateK: number, serumNa: number, bodyWater: number) => (fin(infusateNa) + fin(infusateK) - fin(serumNa)) / (clamp(bodyWater, 1, 200) + 1);
-/** Free water deficit in litres: TBW x (Na/140 - 1). */
+/** Free water deficit in liters: TBW x (Na/140 - 1). */
 export const freeWaterDeficit = (weightKg: number, na: number, who: Who = 'man') => tbw(weightKg, who) * (clamp(na, 120, 200) / 140 - 1);
 export const FLUID_NA: Record<string, { na: number; k: number; label: string }> = {
   '3%': { na: 513, k: 0, label: '3% saline, sodium 513 mEq/L' },
@@ -134,11 +134,11 @@ export function classifyCrisis(i: CrisisIn): CrisisOut {
 /* ───────────── adult crisis orders ───────────── */
 
 /** The potassium gate: insulin waits below 3.5. */
-export function kGate(k: number): { act: 'hold' | 'add' | 'none'; mmolPerHour: number; mmolPerLitre: number; text: string } {
+export function kGate(k: number): { act: 'hold' | 'add' | 'none'; mmolPerHour: number; mmolPerLiter: number; text: string } {
   const x = clamp(k, 1, 9);
-  if (x < 3.5) return { act: 'hold', mmolPerHour: 10, mmolPerLitre: 0, text: 'Under 3.5: hold the insulin, run 10 to 20 mmol/h of potassium and start insulin once it is above 3.5. Insulin drives the last of it into the cells.' };
-  if (x <= 5) return { act: 'add', mmolPerHour: 0, mmolPerLitre: 20, text: '3.5 to 5.0: add 10 to 20 mmol to each litre of fluid, aiming for 4 to 5.' };
-  return { act: 'none', mmolPerHour: 0, mmolPerLitre: 0, text: 'Above 5.0: no potassium yet. Recheck in 2 hours; insulin and fluid bring it down fast.' };
+  if (x < 3.5) return { act: 'hold', mmolPerHour: 10, mmolPerLiter: 0, text: 'Under 3.5: hold the insulin, run 10 to 20 mmol/h of potassium and start insulin once it is above 3.5. Insulin drives the last of it into the cells.' };
+  if (x <= 5) return { act: 'add', mmolPerHour: 0, mmolPerLiter: 20, text: '3.5 to 5.0: add 10 to 20 mmol to each liter of fluid, aiming for 4 to 5.' };
+  return { act: 'none', mmolPerHour: 0, mmolPerLiter: 0, text: 'Above 5.0: no potassium yet. Recheck in 2 hours; insulin and fluid bring it down fast.' };
 }
 export function insulinPlan(c: CrisisOut, weightKg: number) {
   const w = clamp(weightKg, 3, 250);
@@ -170,13 +170,13 @@ export function maintenance(weightKg: number) {
   const perDay = w <= 10 ? 100 * w : w <= 20 ? 1000 + 50 * (w - 10) : 1500 + 20 * (w - 20);
   return { perDay: round(perDay), perHour: round(perDay / 24, 1) };
 }
-/** Canadian Paediatric Society single rate: maintenance plus a 10% deficit over 36 hours. */
+/** Canadian Pediatric Society single rate: maintenance plus a 10% deficit over 36 hours. */
 export function cpsRate(weightKg: number) {
   const w = clamp(weightKg, 3, 150);
   const perKg = w < 10 ? 6.5 : w < 20 ? 6 : w < 40 ? 5 : 4;
   return { perKg, perHour: Math.min(250, round(perKg * w, 1)), capped: perKg * w > 250 };
 }
-export interface ChildFluids { weight: number; deficitPct: number; bolusMl: number; deficitMl: number; maintPerHour: number; hours: number; hourly: number; cps: number; bagOne: number; bagTwo: number; dextrose: number; kMmolPerLitre: number; maxKPerHour: number }
+export interface ChildFluids { weight: number; deficitPct: number; bolusMl: number; deficitMl: number; maintPerHour: number; hours: number; hourly: number; cps: number; bagOne: number; bagTwo: number; dextrose: number; kMmolPerLiter: number; maxKPerHour: number }
 /** Bolus, deficit and the two-bag split. hours = how long the deficit is spread over. */
 export function childFluids(weightKg: number, deficitPct: number, hours: 24 | 36 | 48 = 48, bolusPerKg = 10, dextrose: 0 | 5 | 7.5 | 10 | 12.5 = 5): ChildFluids {
   const w = clamp(weightKg, 3, 150), pct = clamp(deficitPct, 3, 15);
@@ -189,7 +189,7 @@ export function childFluids(weightKg: number, deficitPct: number, hours: 24 | 36
     weight: w, deficitPct: pct, bolusMl, deficitMl, maintPerHour: m.perHour, hours, hourly,
     cps: cpsRate(w).perHour,
     bagTwo: round(hourly * frac, 1), bagOne: round(hourly * (1 - frac), 1), dextrose,
-    kMmolPerLitre: 40, maxKPerHour: round(0.5 * w, 1),
+    kMmolPerLiter: 40, maxKPerHour: round(0.5 * w, 1),
   };
 }
 /** ISPAD brain-injury risk markers at presentation. */
@@ -279,11 +279,11 @@ export type KAgent = 'calcium' | 'insulin' | 'albuterol' | 'binder' | 'dialysis'
 export interface AgentInfo { id: KAgent; name: string; dose: string; child: string; onsetMin: number; peakMin: number; durationMin: number; drop: number; note: string }
 export const K_AGENTS: AgentInfo[] = [
   { id: 'calcium', name: 'Calcium', dose: '10% calcium gluconate 30 mL over 10 min, or 10% calcium chloride 10 mL over 5 min (both 6.8 mmol)', child: 'Gluconate 0.68 mL/kg (max 30 mL), or chloride 0.2 mL/kg (max 10 mL)', onsetMin: 2, peakMin: 5, durationMin: 45, drop: 0, note: 'Moves no potassium at all: it holds the membrane while the other drugs work. Repeat if the QRS stays wide.' },
-  { id: 'insulin', name: 'Insulin with glucose', dose: '10 units soluble insulin with 25 g glucose; add 10% glucose at 50 mL/h for 5 h if the glucose is under 126 mg/dL', child: '0.1 unit/kg (max 10 units) with 5 mL/kg of 10% glucose, then an infusion', onsetMin: 15, peakMin: 60, durationMin: 150, drop: 0.85, note: 'The workhorse, and the commonest cause of hypoglycaemia we cause ourselves. Glucose at 0, 30, 60, 90, 120, 180, 240, 300 and 360 minutes.' },
-  { id: 'albuterol', name: 'Nebulised salbutamol', dose: '10 to 20 mg nebulised, as an add-on and never alone', child: '2.5 mg at 25 kg or less, 5 mg above', onsetMin: 30, peakMin: 90, durationMin: 150, drop: 0.7, note: 'Ten times the asthma dose. It adds to insulin, and a quarter of patients barely respond.' },
+  { id: 'insulin', name: 'Insulin with glucose', dose: '10 units soluble insulin with 25 g glucose; add 10% glucose at 50 mL/h for 5 h if the glucose is under 126 mg/dL', child: '0.1 unit/kg (max 10 units) with 5 mL/kg of 10% glucose, then an infusion', onsetMin: 15, peakMin: 60, durationMin: 150, drop: 0.85, note: 'The workhorse, and the commonest cause of hypoglycemia we cause ourselves. Glucose at 0, 30, 60, 90, 120, 180, 240, 300 and 360 minutes.' },
+  { id: 'albuterol', name: 'Nebulised albuterol', dose: '10 to 20 mg nebulised, as an add-on and never alone', child: '2.5 mg at 25 kg or less, 5 mg above', onsetMin: 30, peakMin: 90, durationMin: 150, drop: 0.7, note: 'Ten times the asthma dose. It adds to insulin, and a quarter of patients barely respond.' },
   { id: 'binder', name: 'Sodium zirconium cyclosilicate', dose: '10 g three times a day for up to 72 h', child: 'Resonium 0.5 to 1 g/kg every 6 h (max 30 g)', onsetMin: 60, peakMin: 240, durationMin: 720, drop: 0.5, note: 'Takes potassium out of the body instead of hiding it in cells, but slowly: never the answer to a wide QRS.' },
-  { id: 'dialysis', name: 'Haemodialysis', dose: 'Urgent for a dialysis patient with potassium 6.5 or more', child: 'Through the paediatric renal or intensive care team', onsetMin: 20, peakMin: 120, durationMin: 600, drop: 2.2, note: 'The only certain cure when potassium keeps being made (crush, tumour lysis, no kidneys). Give calcium first even when the machine is ready.' },
-  { id: 'bicarb', name: 'Sodium bicarbonate', dose: 'Not used routinely in acute hyperkalaemia', child: '8.4% 1 to 3 mmol/kg over 5 min in severe hyperkalaemia with acidosis; never in the same line as calcium', onsetMin: 30, peakMin: 60, durationMin: 150, drop: 0.3, note: 'Only where a metabolic acidosis is driving the level. It does little alone and the sodium load is real.' },
+  { id: 'dialysis', name: 'Haemodialysis', dose: 'Urgent for a dialysis patient with potassium 6.5 or more', child: 'Through the pediatric renal or intensive care team', onsetMin: 20, peakMin: 120, durationMin: 600, drop: 2.2, note: 'The only certain cure when potassium keeps being made (crush, tumor lysis, no kidneys). Give calcium first even when the machine is ready.' },
+  { id: 'bicarb', name: 'Sodium bicarbonate', dose: 'Not used routinely in acute hyperkalemia', child: '8.4% 1 to 3 mmol/kg over 5 min in severe hyperkalemia with acidosis; never in the same line as calcium', onsetMin: 30, peakMin: 60, durationMin: 150, drop: 0.3, note: 'Only where a metabolic acidosis is driving the level. It does little alone and the sodium load is real.' },
 ];
 export const K_AGENT_BY_ID = Object.fromEntries(K_AGENTS.map((a) => [a.id, a])) as Record<KAgent, AgentInfo>;
 /** Potassium at time t (minutes) from the agents and when each was started. A teaching curve. */
@@ -300,7 +300,7 @@ export function kAt(k0: number, started: Partial<Record<KAgent, number>>, t: num
   }
   return clamp(k, 2, 9.5);
 }
-/** Where the glucose goes after insulin with 25 g of glucose, so the hypoglycaemia is visible. */
+/** Where the glucose goes after insulin with 25 g of glucose, so the hypoglycemia is visible. */
 export function glucoseAfterInsulin(start: number, units: number, t: number, grams = 25) {
   const peakUp = (grams * 1000) / 180;
   const fall = units * 9 * Math.min(1, Math.max(0, (t - 20) / 100));
@@ -308,7 +308,7 @@ export function glucoseAfterInsulin(start: number, units: number, t: number, gra
   return clamp(g, 25, 700);
 }
 export interface KRepleteOut { deficitNote: string; mEq: number; ratePerHour: number; line: string; hours: number; monitor: string }
-/** Potassium repletion. Adults 20 to 40 mmol a litre, up to 20 mmol/h; children 0.2 mmol/kg/h on a ward, 0.4 in critical care. */
+/** Potassium repletion. Adults 20 to 40 mmol a liter, up to 20 mmol/h; children 0.2 mmol/kg/h on a ward, 0.4 in critical care. */
 export function kReplete(k: number, weightKg: number, adult: boolean, critical: boolean, oral: boolean): KRepleteOut {
   const x = clamp(k, 1.2, 3.6), w = clamp(weightKg, 3, 200);
   if (oral) {
@@ -318,7 +318,7 @@ export function kReplete(k: number, weightKg: number, adult: boolean, critical: 
   const ratePerHour = adult ? (critical ? 20 : 10) : Math.min(critical ? 20 : 10, round((critical ? 0.4 : 0.2) * w, 2));
   const mEq = adult ? (x < 2.5 ? 40 : 20) : round(ratePerHour * 2, 1);
   return {
-    deficitNote: adult ? '20 to 40 mmol in a litre of saline, and never in dextrose alone: the dextrose pushes a little more potassium into the cells first.' : 'Child: 0.2 mmol/kg/h on a ward for 3 hours, 0.4 mmol/kg/h in critical care.',
+    deficitNote: adult ? '20 to 40 mmol in a liter of saline, and never in dextrose alone: the dextrose pushes a little more potassium into the cells first.' : 'Child: 0.2 mmol/kg/h on a ward for 3 hours, 0.4 mmol/kg/h in critical care.',
     mEq, ratePerHour,
     line: ratePerHour > 10 || (adult && x < 2.5) ? 'Above 10 mmol/h needs continuous cardiac monitoring. A peripheral line takes up to 40 mmol/L; above 60 mmol/L it is a central line only.' : 'A peripheral line takes up to 40 mmol/L. Burning at the site is the usual reason a drip gets slowed.',
     hours: round(mEq / Math.max(1, ratePerHour), 1),
@@ -332,13 +332,13 @@ export interface GasCase { id: string; name: string; story: string; na: number; 
 const GAS_SEEDS: Omit<GasCase, 'ph'>[] = [
   { id: 'dka', name: 'High-gap acidosis: ketoacidosis', story: '19-year-old with a week of thirst, vomiting since dawn, deep quiet breathing.', na: 132, cl: 94, hco3: 7, pco2: 19, albumin: 4.1, glucose: 528, bun: 26, measuredOsm: 296, lactate: 1.8, bohb: 6.4, answer: ['High-gap metabolic acidosis'], teach: 'Gap in the thirties with ketones of 6.4: the ketones name the acid. The osmolal gap is normal, so there is no second alcohol to chase.' },
   { id: 'lactate', name: 'High-gap acidosis: lactate', story: '71-year-old with cold mottled legs after an aortic repair, abdomen soft but tender.', na: 138, cl: 104, hco3: 12, pco2: 26, albumin: 2.4, glucose: 132, bun: 34, measuredOsm: 292, lactate: 8.6, bohb: 0.3, answer: ['High-gap metabolic acidosis'], teach: 'The raw gap looks borderline until albumin 2.4 adds 4 to it. Lactate 8.6 with a soft tender abdomen in an arteriopath is bowel until proven otherwise.' },
-  { id: 'osmgap', name: 'High gap with a wide osmolal gap', story: '46-year-old found confused in a garage, breathing hard, vision blurred.', na: 140, cl: 101, hco3: 8, pco2: 22, albumin: 4, glucose: 104, bun: 14, measuredOsm: 344, lactate: 2.6, bohb: 0.2, answer: ['High-gap metabolic acidosis', 'Wide osmolal gap'], teach: 'A gap acidosis with an osmolal gap around 50: an unmeasured small molecule. Call the poison centre; a normal osmolal gap never excludes it, because the parent alcohol may already be metabolised.' },
-  { id: 'diarrhoea', name: 'Normal-gap acidosis', story: '3-year-old, five days of watery stools, sunken eyes, drinking eagerly.', na: 134, cl: 112, hco3: 12, pco2: 26, albumin: 3.8, glucose: 86, bun: 18, measuredOsm: 282, lactate: 1.4, bohb: 0.6, answer: ['Normal-gap (hyperchloraemic) metabolic acidosis'], teach: 'Gap around 10 with a chloride of 112: bicarbonate left through the gut and chloride took its place. Fluid, not bicarbonate.' },
-  { id: 'saline', name: 'Normal-gap acidosis from the drip', story: '58-year-old on the ward 14 hours after 6 litres of 0.9% saline for pancreatitis.', na: 141, cl: 118, hco3: 16, pco2: 32, albumin: 3.6, glucose: 148, bun: 16, measuredOsm: 296, lactate: 1.2, bohb: 0.2, answer: ['Normal-gap (hyperchloraemic) metabolic acidosis'], teach: 'A small gap with a chloride of 118: the saline did this. A balanced crystalloid avoids it, and in DKA it is linked to faster resolution.' },
+  { id: 'osmgap', name: 'High gap with a wide osmolal gap', story: '46-year-old found confused in a garage, breathing hard, vision blurred.', na: 140, cl: 101, hco3: 8, pco2: 22, albumin: 4, glucose: 104, bun: 14, measuredOsm: 344, lactate: 2.6, bohb: 0.2, answer: ['High-gap metabolic acidosis', 'Wide osmolal gap'], teach: 'A gap acidosis with an osmolal gap around 50: an unmeasured small molecule. Call the poison center; a normal osmolal gap never excludes it, because the parent alcohol may already be metabolised.' },
+  { id: 'diarrhea', name: 'Normal-gap acidosis', story: '3-year-old, five days of watery stools, sunken eyes, drinking eagerly.', na: 134, cl: 112, hco3: 12, pco2: 26, albumin: 3.8, glucose: 86, bun: 18, measuredOsm: 282, lactate: 1.4, bohb: 0.6, answer: ['Normal-gap (hyperchloremic) metabolic acidosis'], teach: 'Gap around 10 with a chloride of 112: bicarbonate left through the gut and chloride took its place. Fluid, not bicarbonate.' },
+  { id: 'saline', name: 'Normal-gap acidosis from the drip', story: '58-year-old on the ward 14 hours after 6 liters of 0.9% saline for pancreatitis.', na: 141, cl: 118, hco3: 16, pco2: 32, albumin: 3.6, glucose: 148, bun: 16, measuredOsm: 296, lactate: 1.2, bohb: 0.2, answer: ['Normal-gap (hyperchloremic) metabolic acidosis'], teach: 'A small gap with a chloride of 118: the saline did this. A balanced crystalloid avoids it, and in DKA it is linked to faster resolution.' },
   { id: 'mixed', name: 'Gap acidosis and a metabolic alkalosis', story: '63-year-old with ten days of vomiting from gastric outlet obstruction, now drowsy and passing little urine.', na: 136, cl: 82, hco3: 22, pco2: 44, albumin: 3.9, glucose: 180, bun: 62, measuredOsm: 306, lactate: 4.2, bohb: 0.4, answer: ['High-gap metabolic acidosis', 'Metabolic alkalosis'], teach: 'The bicarbonate looks almost normal, but the gap is in the thirties and the delta ratio is well over 2: the vomiting alkalosis is hiding a lactic acidosis.' },
   { id: 'resp', name: 'Gap acidosis with a respiratory alkalosis', story: '24-year-old with ringing ears, nausea and fast deep breathing after taking a handful of tablets.', na: 139, cl: 101, hco3: 14, pco2: 18, albumin: 4.2, glucose: 92, bun: 12, measuredOsm: 290, lactate: 2.4, bohb: 0.5, answer: ['High-gap metabolic acidosis', 'Respiratory alkalosis'], teach: 'A raised gap with a pCO2 well below what Winter expects: two primary disorders. Ringing ears with this pair is salicylate until the level says otherwise, and the Poisoned patient page carries the care.' },
   { id: 'chronic', name: 'Chronic CO2 retention', story: '70-year-old with emphysema, a little more breathless on home oxygen.', na: 140, cl: 94, hco3: 34, pco2: 62, albumin: 3.9, glucose: 110, bun: 20, measuredOsm: 294, lactate: 1.1, bohb: 0.2, answer: ['Respiratory acidosis', 'Metabolic alkalosis'], teach: 'The kidney has kept about 3.5 mmol of bicarbonate for every 10 mmHg of chronic CO2. Treat the breathing, not the number.' },
-  { id: 'uraemia', name: 'High-gap acidosis of kidney failure', story: '55-year-old who missed two dialysis sessions, breathless and swollen.', na: 134, cl: 98, hco3: 13, pco2: 28, albumin: 3.2, glucose: 120, bun: 96, measuredOsm: 330, lactate: 1.3, bohb: 0.3, answer: ['High-gap metabolic acidosis'], teach: 'A gap acidosis with urea doing the osmolality: measured and calculated osmolality agree once urea is counted, so there is no osmolal gap.' },
+  { id: 'uremia', name: 'High-gap acidosis of kidney failure', story: '55-year-old who missed two dialysis sessions, breathless and swollen.', na: 134, cl: 98, hco3: 13, pco2: 28, albumin: 3.2, glucose: 120, bun: 96, measuredOsm: 330, lactate: 1.3, bohb: 0.3, answer: ['High-gap metabolic acidosis'], teach: 'A gap acidosis with urea doing the osmolality: measured and calculated osmolality agree once urea is counted, so there is no osmolal gap.' },
   { id: 'eudka', name: 'Euglycemic ketoacidosis', story: '38-year-old on an SGLT2 inhibitor, three days of nausea after a dental abscess, glucose 174.', na: 137, cl: 99, hco3: 11, pco2: 25, albumin: 4, glucose: 174, bun: 18, measuredOsm: 294, lactate: 1.5, bohb: 5.2, answer: ['High-gap metabolic acidosis'], teach: 'A wide gap with ketones of 5.2 and a glucose of 174. The 2024 rules diagnose on the ketones and the pH, and known diabetes satisfies the glucose criterion by itself.' },
 ];
 export function gasCase(seed: number): GasCase {
@@ -349,13 +349,13 @@ export function gasCase(seed: number): GasCase {
   const ph = round(6.1 + Math.log10(hco3 / (0.03 * pco2)), 2);
   return { ...base, na, cl: j(base.cl, 2), hco3, pco2, ph, glucose: j(base.glucose, base.glucose > 300 ? 30 : 8), bun: j(base.bun, 3), measuredOsm: j(base.measuredOsm, 3), lactate: Math.max(0.4, j(base.lactate, 0.3, 1)), bohb: Math.max(0.1, j(base.bohb, 0.3, 1)), albumin: j(base.albumin, 0.2, 1) };
 }
-/** Read a gas in order: acidaemia, gap, delta, compensation, osmolal gap. */
+/** Read a gas in order: acidemia, gap, delta, compensation, osmolal gap. */
 export function readGas(c: { na: number; cl: number; hco3: number; pco2: number; ph: number; albumin: number; glucose: number; bun: number; measuredOsm: number }) {
   const ag = anionGap(c.na, c.cl, c.hco3), agc = agAlbumin(ag, c.albumin);
   const w = winterRead(c.hco3, c.pco2), d = deltaBand(agc, c.hco3), og = osmolalGap(c.measuredOsm, c.na, c.glucose, c.bun);
   const list: string[] = [];
-  if (c.ph < 7.35) list.push('Acidaemia');
-  else if (c.ph > 7.45) list.push('Alkalaemia');
+  if (c.ph < 7.35) list.push('Acidemia');
+  else if (c.ph > 7.45) list.push('Alkalemia');
   else list.push('pH inside the range, which with abnormal numbers means two disorders cancelling out');
   if (agc > 12) list.push(`High-gap metabolic acidosis (gap ${round(ag)}, albumin-corrected ${round(agc)})`);
   else if (c.hco3 < 22) list.push(`Normal-gap metabolic acidosis (gap ${round(ag)}, corrected ${round(agc)})`);
@@ -403,7 +403,7 @@ export function dkaStep(st: DkaState, o: DkaOrders, setup: DkaSetup): DkaState {
   const sbp = clamp(st.sbp + fluid * 7 - (deficitL > 4 ? 1 : 0), 60, 150);
   const rr = clamp(14 + (30 - hco3) * 0.75, 12, 44);
   let gcs = st.gcs;
-  if (glucose < 70) { ev.push(`Glucose ${round(glucose)}: hypoglycaemia. A glucose under 40 during treatment carries about four times the odds of death. Dextrose now, and put it in the fluid.`); gcs = Math.min(gcs, 13); }
+  if (glucose < 70) { ev.push(`Glucose ${round(glucose)}: hypoglycemia. A glucose under 40 during treatment carries about four times the odds of death. Dextrose now, and put it in the fluid.`); gcs = Math.min(gcs, 13); }
   if (k < 3) ev.push(`Potassium ${k.toFixed(1)}: a treatment potassium of 2.5 or less carries about five times the odds of death. Replace at 10 to 20 mmol/h and recheck in an hour.`);
   if (k > 6.5) ev.push(`Potassium ${k.toFixed(1)}: get a 12-lead ECG and give no more potassium.`);
   if (glucose < 250 && o.dextrose === 0 && ins > 0) ev.push('Glucose is under 250 with no dextrose running. The insulin has to keep going to close the ketones, so hang 5 to 10% dextrose and drop to 0.05 U/kg/h.');
@@ -420,16 +420,16 @@ export const hhsResolved = (st: DkaState) => effOsm(measuredFromCorrected(st.cNa
 
 export interface NaState { t: number; na: number; rise: number; urineMlPerHour: number; symptoms: 'severe' | 'mild' | 'none'; events: string[] }
 export interface NaOrders { bolus: boolean; infusionMlPerHour: number; d5w: number; desmopressin: boolean }
-/** One hour of a hyponatraemia run. */
+/** One hour of a hyponatremia run. */
 export function naStep(st: NaState, o: NaOrders, weightKg: number, highRisk: boolean, water: Who = 'man'): NaState {
   const body = tbw(clamp(weightKg, 10, 200), water);
   const ev: string[] = [];
-  const perLitre3 = adrogueMadias(513, 0, st.na, body);
-  const perLitreD5 = adrogueMadias(0, 0, st.na, body);
+  const perLiter3 = adrogueMadias(513, 0, st.na, body);
+  const perLiterD5 = adrogueMadias(0, 0, st.na, body);
   let na = st.na;
-  if (o.bolus) na += perLitre3 * 0.1;
-  na += perLitre3 * (clamp(o.infusionMlPerHour, 0, 200) / 1000);
-  na += perLitreD5 * (clamp(o.d5w, 0, 1500) / 1000);
+  if (o.bolus) na += perLiter3 * 0.1;
+  na += perLiter3 * (clamp(o.infusionMlPerHour, 0, 200) / 1000);
+  na += perLiterD5 * (clamp(o.d5w, 0, 1500) / 1000);
   const diuresis = st.urineMlPerHour > 100 && !o.desmopressin ? (st.urineMlPerHour / 1000) * (st.na / body) * 0.55 : 0;
   na += diuresis;
   na = clamp(na, 100, 160);

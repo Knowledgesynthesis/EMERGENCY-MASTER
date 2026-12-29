@@ -1,12 +1,13 @@
 import { useEffect, type ReactNode } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { BookOpen, Brain, Calculator, Home, Layers, Stethoscope, Moon, Sun } from 'lucide-react';
+import { BookOpen, Brain, Home, Layers, Stethoscope, Moon, Siren, Sun } from 'lucide-react';
 import { useProgress } from '@/store/progress';
 import { cn } from '@/lib/utils';
 import { UpdateBanner } from './UpdateBanner';
 
 const DESKTOP = [
   { to: '/learn', label: 'Learn' },
+  { to: '/shift', label: 'One shift' },
   { to: '/cases', label: 'Cases' },
   { to: '/practice', label: 'Practice' },
   { to: '/flashcards', label: 'Flashcards' },
@@ -17,10 +18,10 @@ const DESKTOP = [
 const MOBILE = [
   { to: '/', label: 'Home', icon: Home, end: true },
   { to: '/learn', label: 'Learn', icon: BookOpen },
+  { to: '/shift', label: 'Shift', icon: Siren },
   { to: '/cases', label: 'Cases', icon: Stethoscope },
   { to: '/practice', label: 'Practice', icon: Brain },
   { to: '/flashcards', label: 'Cards', icon: Layers },
-  { to: '/formulas', label: 'Formulas', icon: Calculator },
 ];
 
 export function Shell({ children }: { children: ReactNode }) {

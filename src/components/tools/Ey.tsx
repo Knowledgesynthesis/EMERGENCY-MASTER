@@ -14,7 +14,7 @@ import { useClock } from '@/lib/useClock';
 import { cn } from '@/lib/utils';
 import { Frame, Stat } from './Frame';
 import {
-  AGENTS, FIELDS, FUNDI, RED_WHERE, SCANS, STAINS, aczChild, afterRelease, anglePressure, babyDrugs, clampEy, corneaHaze, deal, globeDrugs, hyphemaGrade, iopBand, laserReady, lidDrugs, lidKid, orbitCall, orbitIop, phOk, redEye, retinaRisk, washLitres, washPh, washing,
+  AGENTS, FIELDS, FUNDI, RED_WHERE, SCANS, STAINS, aczChild, afterRelease, anglePressure, babyDrugs, clampEy, corneaHaze, deal, globeDrugs, hyphemaGrade, iopBand, laserReady, lidDrugs, lidKid, orbitCall, orbitIop, phOk, redEye, retinaRisk, washLiters, washPh, washing,
   type Agent, type AngleDrug, type AngleLog, type EyeScan, type Field, type Fundus, type RedDx, type Release, type Stain, type WashLog, type Where,
 } from '@/lib/clinical/ey';
 
@@ -637,7 +637,7 @@ function PhStrip({ ph, live }: { ph: number; live: boolean }) {
 function WashClock() {
   const [agent, setAgent] = useState<Agent>('drain'); const [lph, setLph] = useState(2.5); const [log, setLog] = useState<WashLog>({ on: [], sweep: null }); const c = useClock({ rate: 2, max: 120 });
   const t = Math.floor(c.t * 2) / 2; const A = AGENTS[agent]; const on = washing(log, t); const last = log.on[log.on.length - 1]; const started = log.on.length > 0; const stopAt = last?.[1] ?? null; const wait = !on && stopAt !== null ? t - stopAt : 0;
-  const ph = washPh(agent, log, t, lph); const L = washLitres(log, t, lph); const washed = log.on.reduce((s, [a, b]) => s + Math.max(0, Math.min(t, b ?? t) - a), 0); const valid = !on && stopAt !== null && wait >= 5; const ok = valid && phOk(ph);
+  const ph = washPh(agent, log, t, lph); const L = washLiters(log, t, lph); const washed = log.on.reduce((s, [a, b]) => s + Math.max(0, Math.min(t, b ?? t) - a), 0); const valid = !on && stopAt !== null && wait >= 5; const ok = valid && phOk(ph);
   const curve = useMemo(() => Array.from({ length: Math.floor(t / 2) + 1 }, (_, i) => [i * 2, washPh(agent, log, i * 2, lph)] as P2).concat([[t, washPh(agent, log, t, lph)]]), [agent, log, t, lph]);
   const toggle = () => { if (t >= 120) return; setLog((l) => { const e = l.on[l.on.length - 1]; if (e && e[1] === null) return { ...l, on: [...l.on.slice(0, -1), [e[0], t]] }; return { ...l, on: [...l.on, [t, null]] }; }); if (!c.running) c.setRunning(true); };
   const reset = (a: Agent = agent) => { setAgent(a); setLog({ on: [], sweep: null }); c.reset(); }; const delay = started ? log.on[0][0] : t; const harm = clampEy((A.alkali ? delay / 20 : delay / 45) * (Math.abs(A.ph - 7) / 6), 0, 1);

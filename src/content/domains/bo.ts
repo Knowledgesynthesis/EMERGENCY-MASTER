@@ -440,7 +440,7 @@ export const DOMAIN: Domain = {
   cases: [...readingK, ...childK, ...armK, ...legK],
   notConfirmed: [
     'The first papers on open fracture grades (Gustilo 1976) and growth plate types (Salter and Harris 1963) were not opened. Definitions and shares come from the Merck Manual and Radiopaedia.',
-    'The American College of Surgeons guide on orthopaedic trauma was not opened. Its 60-minute and 24-hour targets were read in an open review from 2020.',
+    'The American College of Surgeons guide on orthopedic trauma was not opened. Its 60-minute and 24-hour targets were read in an open review from 2020.',
     'Antibiotic doses for open fractures come from two hospital guidelines (Arkansas for adults, Philadelphia for children). Adult products for type III vary between centers.',
     'The pressure limits for compartment syndrome come from the British standard and one large cohort of tibial fractures. No limit has been tested in young children.',
     'The Ottawa ankle and knee criteria were read in summaries, not in the first papers. The CI of the pooled sensitivity comes from the BMJ review.',

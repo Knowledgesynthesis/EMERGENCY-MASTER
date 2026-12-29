@@ -16,7 +16,7 @@ export default function Learn() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Learn</h1>
-        <p className="text-muted-foreground">{TOPICS.length} topics. Each has the ideas to keep, tools to play with, the rules with sources, the classic traps, and questions.</p>
+        <p className="text-muted-foreground">{TOPICS.length} topics. Each has the ideas to keep, tools to play with, the rules with sources, the classic traps, and questions. The arithmetic is collected under <Link to="/formulas" className="font-medium text-primary hover:underline">Formulas</Link>.</p>
       </div>
       {ORDER.map((pid) => (
         <section key={pid}>

@@ -54,4 +54,8 @@ export const NOTES: Note[] = [
 /** Where a subject this site leaves out is covered, shown on the topic it belongs to and on the Sources page. */
 export const ELSEWHERE: Record<string, { text: string; links: NoteLink[] }> = {
   'chest-pain': { text: 'Pulmonary embolism, from who to scan to treatment, is not covered here.', links: [{ label: 'See the pulmonary embolism topic on Cardio Master', url: 'https://cardio-master.vercel.app/learn/pe' }] },
+  'cardiac-arrest': { text: 'Short first-hour drills for eight emergencies have a site of their own.', links: [{ label: 'See Emergency Command', url: 'https://emergency-command.vercel.app' }] },
+  'acute-coronary': { text: 'ECG reading, heart failure and long-term care of the heart are taught in depth elsewhere.', links: [{ label: 'See Cardio Master', url: 'https://cardio-master.vercel.app' }] },
+  'late-pregnancy': { text: 'Pregnancy, birth and gynecology are taught in depth elsewhere.', links: [{ label: 'See OB/GYN Master', url: 'https://obgyn-master.vercel.app' }] },
+  'wound-repair': { text: 'Burns, necrotizing infection and rashes in the sick patient are taught elsewhere.', links: [{ label: 'See Derm Master', url: 'https://derm-master.vercel.app/learn/burns-erythroderma' }] },
 };
