@@ -270,7 +270,7 @@ const HELPS: { t: string; k: 'yes' | 'some' | 'no'; e: string }[] = [
 function BronchiolitisCourse() {
   const [tab, setTab] = useState<'days' | 'helps' | 'home'>('days'); const [d, setD] = useState(3); const [open, setOpen] = useState<string | null>('Albuterol');
   const [wk, setWk] = useState(14); const [ill, setIll] = useState(false); const [sat, setSat] = useState(93); const [feed, setFeed] = useState(60); const [work, setWork] = useState(false); const [apnea, setApnea] = useState(false); const [family, setFamily] = useState(true);
-  const lim = satLimit(wk, ill); const stop = [sat < lim && `saturation ${sat}%, below ${lim}%`, feed < 50 && `drinks ${feed}% of normal, under half`, work && 'clearly laboured breathing', apnea && 'a pause in breathing', !family && 'family cannot return or is not ready'].filter(Boolean) as string[];
+  const lim = satLimit(wk, ill); const stop = [sat < lim && `saturation ${sat}%, below ${lim}%`, feed < 50 && `drinks ${feed}% of normal, under half`, work && 'clearly labored breathing', apnea && 'a pause in breathing', !family && 'family cannot return or is not ready'].filter(Boolean) as string[];
   const watch = [d < 4 && 'the worst days (3 to 5) are still ahead', wk < 12 && 'younger than 12 weeks', ill && 'born early, or heart, lung or immune disease', sat <= 94 && 'saturation 94% or less: watch 3 to 4 hours, including a sleep'].filter(Boolean) as string[];
   const day = d < 2 ? 'Runny nose, maybe a mild fever. Looks like any cold.' : d < 3 ? 'Cough starts. Breathing a little fast.' : d <= 5 ? 'The worst days. Crackles and wheeze, chest pulls in, feeds drop.' : d <= 8 ? 'Breathing eases, feeds return. The cough stays loud.' : d <= 13 ? 'Mostly cough. Half are clear by day 13.' : d <= 21 ? 'Tail of the cough. Nine in ten are clear by day 21.' : 'Still coughing after 3 weeks: look again for another cause.';
   const col = { yes: GREEN, some: AMBER, no: RED };
@@ -304,7 +304,7 @@ function BronchiolitisCourse() {
         <div className="mt-3 grid gap-4 md:grid-cols-2">
           <div className="space-y-2">
             <Slider label="Age" value={wk} min={2} max={50} unit=" weeks" onChange={setWk} /><Slider label="Day of illness" value={d} min={0} max={24} onChange={setD} /><Slider label="Saturation, awake and asleep" value={sat} min={84} max={100} unit="%" onChange={setSat} /><Slider label="Drinks, share of normal" value={feed} min={10} max={100} step={5} unit="%" onChange={setFeed} />
-            <Toggle label="Born early, or heart, lung, immune or nerve disease" on={ill} onChange={setIll} /><Toggle label="Laboured breathing now" on={work} onChange={setWork} /><Toggle label="A pause in breathing was seen" on={apnea} onChange={setApnea} /><Toggle label="Family ready, can come back" on={family} onChange={setFamily} />
+            <Toggle label="Born early, or heart, lung, immune or nerve disease" on={ill} onChange={setIll} /><Toggle label="Labored breathing now" on={work} onChange={setWork} /><Toggle label="A pause in breathing was seen" on={apnea} onChange={setApnea} /><Toggle label="Family ready, can come back" on={family} onChange={setFamily} />
           </div>
           <div className="space-y-2">
             <Verdict tone={stop.length ? 'stop' : watch.length ? 'warn' : 'ok'} title={stop.length ? 'Stays in hospital' : watch.length ? 'Can go home after a watched feed and sleep' : 'Home today'}>{stop.length ? <Bullets items={stop} /> : watch.length ? <Bullets items={watch} /> : 'Saturation, feeds and effort are all fine and the peak is past.'}</Verdict>

@@ -483,19 +483,19 @@ function PregnantShock() {
   const [s, setS] = useState<ShockState>(shockStart); const { v, dead, net } = shockVitals(s); const ready = theaterReady(s); const over = dead || ready; const seen = s.done.includes('probe'), tested = s.done.includes('test');
   const left = s.called === null ? null : Math.max(0, s.called + THEATER_MIN - s.t); const bad = s.log.filter((x) => !x.ok).length;
   return (
-    <Frame id="pregnant-shock" title="Fainted, pale, pressure 84" sub="She bleeds while you think. Every order costs minutes; theater needs 15 minutes after your call." src={['gu-pb191', 'gu-acep', 'gu-test']}>
+    <Frame id="pregnant-shock" title="Fainted, pale, pressure 84" sub="She bleeds while you think. Every order costs minutes; the operating room needs 15 minutes after your call." src={['gu-pb191', 'gu-acep', 'gu-test']}>
       <p className="text-sm">Ms. Okoro, 29, 64 kg, dark brown skin. Fainted at work, left shoulder hurts. Palms and inner lids pale.</p>
       <div className="mt-3"><Two>
         <div className="space-y-2">
           <Monitor v={v} alarm={{ bp: v.sbp < 90, hr: v.hr > 110 }} pulse={!dead} seed={7} />
-          <div className="grid grid-cols-3 gap-2"><Stat label="Clock" value={`${s.t} min`} /><Stat label="Blood lost" value={seen ? `~${round(s.lost / 1000, 1)} L` : '?'} tone={RED} /><Stat label="Theater" value={left === null ? 'not called' : left === 0 ? 'ready' : `${left} min`} /></div>
+          <div className="grid grid-cols-3 gap-2"><Stat label="Clock" value={`${s.t} min`} /><Stat label="Blood lost" value={seen ? `~${round(s.lost / 1000, 1)} L` : '?'} tone={RED} /><Stat label="Operating room" value={left === null ? 'not called' : left === 0 ? 'ready' : `${left} min`} /></div>
           {seen ? <RuqStripe ml={s.lost} /> : <div className="rounded-xl border-2 border-dashed p-6 text-center text-sm text-muted-foreground">No probe on the belly yet</div>}
         </div>
         <div className="space-y-3">
           <div className="flex flex-wrap gap-1.5">{OSHOW.map((o) => <Chip key={o} on={s.done.includes(o)} disabled={over || (s.done.includes(o) && o !== 'blood') || (o === 'saline' && s.dilute > 1)} onClick={() => setS((x) => shockStep(x, o))}>{ORDERS[o].l} <span className="text-muted-foreground">{ORDERS[o].min} min</span></Chip>)}</div>
           {s.called !== null && !over && <Button variant="soft" onClick={() => setS((x) => shockWait(x, 3))}><Play className="h-4 w-4" /> 3 minutes pass</Button>}
           <ol className="space-y-1 text-sm" aria-live="polite">{s.log.slice(-6).map((x, i) => <li key={`${x.t}-${x.o}-${i}`} className={cn('rounded-lg px-2 py-1', x.ok ? 'bg-emerald-500/10' : 'bg-rose-500/10')}><b>{x.t} min {x.ok ? '✓' : '✗'} {ORDERS[x.o].l}.</b> {x.note}</li>)}{!s.log.length && <li className="text-muted-foreground">What do you do first?</li>}</ol>
-          {over && <div className="fade-in space-y-2"><Verdict tone={dead ? 'stop' : bad ? 'warn' : 'ok'} title={dead ? `Arrest at ${s.t} minutes` : `In theater at ${s.t} minutes, ${round(s.lost / 1000, 1)} L lost`}>
+          {over && <div className="fade-in space-y-2"><Verdict tone={dead ? 'stop' : bad ? 'warn' : 'ok'} title={dead ? `Arrest at ${s.t} minutes` : `In the operating room at ${s.t} minutes, ${round(s.lost / 1000, 1)} L lost`}>
             {dead ? 'She lost more than two thirds of her blood before the clamp. Look at the red lines: each cost minutes she did not have.' : bad ? `${bad} order${bad > 1 ? 's' : ''} cost time or blood. The straight path: test, probe, call, lines, blood.` : `Straight path. ${s.given ? `${s.given / 300} unit${s.given > 300 ? 's' : ''} given on the way.` : 'She got no blood on the way: start it while you wait.'} Surgery stops the bleeding; everything else buys time.`}</Verdict>
             <Button variant="outline" onClick={() => setS(shockStart())}><RotateCcw className="h-4 w-4" /> Again</Button></div>}
           {!over && s.t > 0 && <p className="text-xs text-muted-foreground">{!tested ? 'Nobody has tested for pregnancy yet.' : s.called === null ? 'Nobody has called the surgeon yet.' : `About ${Math.round(net * 100)}% of her blood volume is missing.`}</p>}
@@ -670,7 +670,7 @@ const OBX: Record<ObDx, { l: string; why: string; act: string }> = {
   vasa: { l: 'Vasa previa', why: 'A small bleed as the waters break, a well mother and a crashing fetal heart: it is the baby’s blood.', act: 'Cesarean within minutes, and blood ready for the baby.' },
   rupture: { l: 'Uterine rupture', why: 'Old scar, tearing pain, shock, contractions gone, fetal parts easy to feel.', act: 'Operating room now, massive transfusion.' },
   atony: { l: 'Atony', why: 'The uterus is soft. The commonest cause: about 7 of 10.', act: 'Rub it hard, empty the bladder, oxytocin slowly, tranexamic acid.' },
-  tear: { l: 'A tear', why: 'The uterus is hard, so the blood comes from below it.', act: 'Press on it, good light, stitch or theater. Tranexamic acid too.' },
+  tear: { l: 'A tear', why: 'The uterus is hard, so the blood comes from below it.', act: 'Press on it, good light, stitch or the operating room. Tranexamic acid too.' },
   retained: { l: 'Retained placenta', why: 'Not out after 30 minutes, or a piece is missing: the uterus cannot close.', act: 'Oxytocin, tranexamic acid, obstetrics for removal under anesthesia.' },
   inversion: { l: 'Turned inside out', why: 'No uterus to feel in the belly, a red mass below, shock with a slow pulse.', act: 'Leave the placenta on, push the uterus back at once, only then oxytocin.' },
 };
@@ -716,7 +716,7 @@ function ObBleed() {
       </Two>
       {q.guess && <div className="fade-in mt-3 space-y-2">
         <Verdict tone={q.guess === c.dx ? 'ok' : 'warn'} title={d.l}>{d.why} <b>First act:</b> {d.act}</Verdict>
-        {c.after && <Verdict tone={act ? 'stop' : 'info'} title={`Loss ${loss} mL (1 g = 1 mL). Shock index ${round(c.hr / Math.max(1, c.sbp), 2)}`}>{act ? 'Over the WHO trigger: the whole bundle within 15 minutes. Tranexamic acid 1 g IV over 10 minutes.' : 'Under the trigger: rub, weigh again in 5 minutes.'}{c.dx === 'atony' && (c.htn && c.asthma ? ' Preeclampsia bars methylergonovine and asthma bars carboprost: go early to a balloon or theater.' : c.htn ? ' Next drug: carboprost 250 mcg IM, because preeclampsia bars methylergonovine.' : c.asthma ? ' Next drug: methylergonovine 0.2 mg IM, because asthma bars carboprost.' : ' Next drug: methylergonovine 0.2 mg IM or carboprost 250 mcg IM.')}</Verdict>}
+        {c.after && <Verdict tone={act ? 'stop' : 'info'} title={`Loss ${loss} mL (1 g = 1 mL). Shock index ${round(c.hr / Math.max(1, c.sbp), 2)}`}>{act ? 'Over the WHO trigger: the whole bundle within 15 minutes. Tranexamic acid 1 g IV over 10 minutes.' : 'Under the trigger: rub, weigh again in 5 minutes.'}{c.dx === 'atony' && (c.htn && c.asthma ? ' Preeclampsia bars methylergonovine and asthma bars carboprost: go early to a balloon or the operating room.' : c.htn ? ' Next drug: carboprost 250 mcg IM, because preeclampsia bars methylergonovine.' : c.asthma ? ' Next drug: methylergonovine 0.2 mg IM, because asthma bars carboprost.' : ' Next drug: methylergonovine 0.2 mg IM or carboprost 250 mcg IM.')}</Verdict>}
         <NextBtn onClick={q.next} />
       </div>}
       <Note>Before birth, no digital exam until a scan has shown the placenta. WHO 2025: act at 300 mL with pulse over 100, shock index over 1, or pressure under 100/60; or at 500 mL. The generator shows each cause equally often.</Note>
