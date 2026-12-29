@@ -18,13 +18,13 @@ export function Plot({ w = 360, h = 240, x, y, xLabel, yLabel, xTicks, yTicks, t
     <svg viewBox={`0 0 ${w} ${h}`} className="h-auto w-full" role="img" aria-label={title ?? `${yLabel ?? ''} against ${xLabel ?? ''}`}>
       {title && <title>{title}</title>}
       <g className="text-muted-foreground" fontSize={10}>
-        {(yTicks ?? []).map((v) => (
+        {(yTicks ?? []).filter((v) => v >= Math.min(...y) && v <= Math.max(...y)).map((v) => (
           <g key={`y${v}`}>
             <line x1={pad.l} x2={w - pad.r} y1={sy(v)} y2={sy(v)} stroke="currentColor" strokeOpacity={0.15} />
             <text x={pad.l - 4} y={sy(v) + 3} textAnchor="end" fill="currentColor">{fmt(v)}</text>
           </g>
         ))}
-        {(xTicks ?? []).map((v) => (
+        {(xTicks ?? []).filter((v) => v >= Math.min(...x) && v <= Math.max(...x)).map((v) => (
           <g key={`x${v}`}>
             <line x1={sx(v)} x2={sx(v)} y1={pad.t} y2={h - pad.b} stroke="currentColor" strokeOpacity={0.15} />
             <text x={sx(v)} y={h - pad.b + 12} textAnchor="middle" fill="currentColor">{fmt(v)}</text>

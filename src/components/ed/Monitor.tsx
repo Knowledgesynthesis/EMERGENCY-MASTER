@@ -10,7 +10,7 @@ function Num({ label, value, unit, color, alarm }: { label: string; value: strin
   return (
     <div className={cn('min-w-0 rounded-md px-1.5 py-1', alarm && 'bg-red-600/35 ring-1 ring-red-400')}>
       <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider" style={{ color }}>{label}{alarm && <span aria-label="alarm">!</span>}</div>
-      <div className="text-xl font-bold leading-none tabular-nums sm:text-2xl" style={{ color }}>{value}{unit && <span className="ml-0.5 text-[10px] font-medium opacity-70">{unit}</span>}</div>
+      <div className={cn("whitespace-nowrap font-bold leading-none tabular-nums sm:text-2xl", String(value).length > 5 ? "text-[17px] tracking-tight" : "text-xl")} style={{ color }}>{value}{unit && <span className="ml-0.5 text-[10px] font-medium opacity-70">{unit}</span>}</div>
     </div>
   );
 }
@@ -32,7 +32,7 @@ export function Monitor({ v, rhythm, alarm = {}, pulse = true, seed = 1, label =
   const resp = line(160, (s) => { if (rr < 1) return 96; const p = (s * rr) / 60 % 1; if (!shows) return 96 - 9 * Math.max(0, Math.sin(p * Math.PI * 2)); const h = Math.min(22, Math.max(0, (v.etco2 ?? 0) / 60 * 22)); return 100 - (p < 0.45 ? 0 : p < 0.5 ? h * ((p - 0.45) / 0.05) * 0.88 : p < 0.93 ? h * (0.88 + 0.12 * ((p - 0.5) / 0.43)) : h * (1 - (p - 0.93) / 0.07)); });
   const map = Math.round((v.sbp + 2 * v.dbp) / 3);
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-700 bg-slate-950 p-2.5 text-white" role="group" aria-label={label}>
+    <div className="w-full max-w-xl overflow-hidden rounded-xl border border-slate-700 bg-slate-950 p-2.5 text-white" role="group" aria-label={label}>
       <svg viewBox="0 0 320 106" className="h-auto w-full" aria-hidden>
         <path d={ecg} fill="none" stroke={G} strokeWidth={1.6} strokeLinejoin="round" />
         <path d={pleth} fill="none" stroke={B} strokeWidth={1.6} strokeLinejoin="round" />
