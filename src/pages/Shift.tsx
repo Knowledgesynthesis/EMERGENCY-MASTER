@@ -23,12 +23,12 @@ function rhythm(x: Live): RhythmSpec | StripSpec | undefined {
 function Bed({ s, x, on, pick }: { s: Shift; x: Live; on: boolean; pick: () => void }) {
   const v = vitals(x); const mins = s.now - x.arr; const seen = Object.keys(x.done).length > 0;
   return (
-    <button type="button" onClick={pick} aria-pressed={on} className={cn('min-w-0 rounded-xl border p-3 text-left transition', on ? 'border-primary ring-2 ring-primary/40' : 'hover:bg-muted', x.left && 'opacity-55', x.stage > 0 && !x.left && 'border-rose-500/70 bg-rose-500/10')}>
+    <button type="button" onClick={pick} aria-pressed={on} className={cn('flex min-w-0 flex-col items-stretch justify-start rounded-xl border p-3 text-left transition', on ? 'border-primary ring-2 ring-primary/40' : 'hover:bg-muted', x.left && 'opacity-55', x.stage > 0 && !x.left && 'border-rose-500/70 bg-rose-500/10')}>
       <span className="flex items-center justify-between gap-2 text-xs text-muted-foreground"><span className="font-semibold text-foreground">Bed {x.bed}</span><span className="tabular-nums">{x.left ? 'left' : `${mins} min here`}</span></span>
       <span className="mt-1 block text-sm font-semibold">{x.p.who}</span>
       <span className="block text-sm">{x.p.line}</span>
       <span className="mt-1.5 block text-xs tabular-nums text-muted-foreground">HR {v.hr} · BP {v.sbp}/{v.dbp} · RR {v.rr} · SpO2 {v.spo2}%{v.tempC !== undefined ? ` · ${v.tempC.toFixed(1)} °C` : ''}</span>
-      <span className={cn('mt-1.5 inline-block rounded-full px-2 py-0.5 text-[11px] font-medium', x.left ? 'bg-muted' : x.stage > 0 ? 'bg-rose-600 text-white' : seen ? 'bg-sky-500/15 text-sky-800 dark:text-sky-300' : 'bg-amber-500/15 text-amber-800 dark:text-amber-300')}>{x.left ? 'done' : x.stage > 0 ? 'getting worse' : seen ? 'under way' : 'not seen'}</span>
+      <span className={cn('mt-1.5 self-start rounded-full px-2 py-0.5 text-[11px] font-medium', x.left ? 'bg-muted' : x.stage > 0 ? 'bg-rose-600 text-white' : seen ? 'bg-sky-500/15 text-sky-800 dark:text-sky-300' : 'bg-amber-500/15 text-amber-800 dark:text-amber-300')}>{x.left ? 'done' : x.stage > 0 ? 'getting worse' : seen ? 'under way' : 'not seen'}</span>
     </button>
   );
 }
@@ -41,9 +41,10 @@ function Room({ s, x, set }: { s: Shift; x: Live; set: (n: Shift) => void }) {
         <h2 className="text-lg font-semibold">Bed {x.bed}: {x.p.who}</h2>
         <p>{x.p.line} <span className="text-muted-foreground">{x.p.hint}</span></p>
       </div>
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
       <Monitor v={vitals(x)} rhythm={rhythm(x)} pulse={vitals(x).hr > 0} alarm={Object.fromEntries((x.p.alarm ?? []).map((k) => [k, true]))} label={`Monitor, bed ${x.bed}`} />
       {!x.left && (
-        <>
+        <div className="space-y-3 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <div>
             <h3 className="mb-1.5 text-sm font-semibold">What do you do? <span className="font-normal text-muted-foreground">The number is minutes of your time.</span></h3>
             <div className="flex flex-wrap gap-2">
@@ -57,9 +58,10 @@ function Room({ s, x, set }: { s: Shift; x: Live; set: (n: Shift) => void }) {
             <h3 className="mb-1.5 text-sm font-semibold">Where does this patient go?</h3>
             <div className="flex flex-wrap gap-2">{x.p.leave.map((l) => <button key={l.id} type="button" disabled={s.over} onClick={() => set(leave(s, x.bed, l.id))} className="rounded-xl border border-primary/50 px-3 py-2 text-left text-sm font-medium text-primary hover:bg-muted">{l.label}</button>)}</div>
           </div>
-        </>
+        </div>
       )}
-      {last.length > 0 && <ul className="space-y-1 text-sm" aria-live="polite">{last.map((l, i) => <li key={`${l.t}-${i}-${l.text.slice(0, 12)}`} className="flex gap-2"><span className="w-11 shrink-0 tabular-nums text-muted-foreground">{clock(l.t)}</span><span className={cn('mt-1.5 h-2 w-2 shrink-0 rounded-full', DOT[l.tone])} /><span className={cn(l.tone === 'bad' && 'font-medium text-rose-700 dark:text-rose-300')}>{l.text}</span></li>)}</ul>}
+      {last.length > 0 && <ul className="space-y-1 text-sm lg:col-start-1" aria-live="polite">{last.map((l, i) => <li key={`${l.t}-${i}-${l.text.slice(0, 12)}`} className="flex gap-2"><span className="w-11 shrink-0 tabular-nums text-muted-foreground">{clock(l.t)}</span><span className={cn('mt-1.5 h-2 w-2 shrink-0 rounded-full', DOT[l.tone])} /><span className={cn(l.tone === 'bad' && 'font-medium text-rose-700 dark:text-rose-300')}>{l.text}</span></li>)}</ul>}
+      </div>
     </section>
   );
 }

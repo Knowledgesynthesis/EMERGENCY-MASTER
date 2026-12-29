@@ -6,9 +6,9 @@ export function Slider({ label, value, min, max, step = 1, unit = '', onChange, 
 }) {
   return (
     <label className="block">
-      <span className="flex items-baseline justify-between text-sm">
-        <span className="font-medium">{label}</span>
-        <span className="shrink-0 whitespace-nowrap pl-2 tabular-nums text-base font-semibold">{value}{value === 1 ? unit.replace(/^( (?:year|week|day|month|hour|minute))s\b/, '$1') : unit}</span>
+      <span className="flex flex-wrap items-baseline justify-between gap-x-2 text-sm">
+        <span className="min-w-0 font-medium">{label}</span>
+        <span className="ml-auto whitespace-nowrap tabular-nums text-base font-semibold">{value}{value === 1 ? unit.replace(/^( (?:year|week|day|month|hour|minute))s\b/, '$1') : unit}</span>
       </span>
       <input
         type="range"
